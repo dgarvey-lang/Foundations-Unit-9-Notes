@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9 Radicals and Solving Quadratics: narrated notes</title>
+<meta name="claude:search" content="Narrated, interactive algebra notes on radicals (simplifying, multiplying, adding, dividing) and solving quadratics (squaring both sides, square roots, Pythagorean theorem, quadratic formula) for students who missed class.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
+--navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
+--ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
+--warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input,select{font:inherit;color:inherit}
+sup{font-size:.68em;line-height:0}
+header{background:var(--band);color:#fff;padding:14px 16px 0}
+.hin{max-width:900px;margin:0 auto}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course{font-size:13px;opacity:.85}
+h1{margin:2px 0 0;font-size:30px;line-height:1.1}
+.score{background:rgba(255,255,255,.14);border-radius:30px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:20px;padding:8px 12px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;cursor:pointer;min-height:40px}
+nav button[aria-current=true]{background:#fff;color:#1f3a5f;font-weight:600}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ccf82;margin-left:6px;vertical-align:middle}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.slide{background:var(--card);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sh{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:14px}
+.sh .code{background:var(--band);color:#fff;font-weight:700;padding:3px 10px;border-radius:6px}
+.sh h2{margin:0;font-size:24px;line-height:1.15;color:var(--navy)}
+.b{transition:opacity .45s, transform .45s}
+.b.pend{opacity:.07;transform:translateY(4px)}
+.hl{outline:3px solid #f2a900;outline-offset:4px;border-radius:8px;background-color:var(--hlbg);box-shadow:0 0 0 8px var(--hlbg);transition:outline-color .3s,background-color .3s,box-shadow .3s}
+tr.hl>td{background:var(--hlbg)}
+.cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
+.cap .w.said{color:var(--soft)}
+.cap .w.now{background:#ffd54f;color:#1d1d1f}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.moreB{font-size:15px}
+.mex{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mex .pt{font-size:19px}
+.mex .ctl{margin-top:8px}
+.mstep[hidden],.moreL[hidden],.mex .ctl[hidden]{display:none}
+.ppause{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
+.ppause .pi{font-size:26px;line-height:1;flex:none}
+.ppause ol{margin:4px 0 0;padding-left:20px}
+.ppause>div{flex:1 1 260px}
+.ppause .btn{flex:none;align-self:center}
+.sectend,.qstop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:14px 16px;margin:20px 0 0;font-size:17px}
+.sectend .pi,.qstop .pi{font-size:30px;line-height:1;flex:none}
+.sectend>div,.qstop>div{flex:1 1 260px}
+.sectend p,.qstop p{margin:4px 0 0}
+.sectend .btn{flex:none}
+.qstop{font-size:20px;margin:0 0 16px}
+.qstop .pi{font-size:44px}
+.qstop p{font-size:17px}
+.packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
+.packet .pi{font-size:30px;line-height:1;flex:none}
+.packet a{color:var(--navy);font-weight:600}
+.pkr{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;margin-top:10px}
+.pkr a{color:#fff;font-weight:600}
+.rule{border:2.5px solid var(--navy);background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;text-align:center}
+.rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
+.box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
+.watch{background:var(--gray);border:1.5px solid var(--line)}
+.turn{border:2px dashed var(--navy);scroll-margin-top:28px}
+.tag{position:absolute;top:-12px;left:14px;background:var(--band);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+.watch>.tag{background:#555}
+.pt{font-size:22px;font-weight:600;margin-bottom:6px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--line)}
+.sn{width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sl{font-size:14px;color:var(--soft)}.sm{font-size:18px}
+.res{text-align:right;margin-top:8px}
+.boxed{display:inline-block;border:2.5px solid var(--navy);border-radius:7px;padding:2px 12px;font-size:20px;font-weight:600;background:var(--card)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+.note{font-size:14px;background:var(--gray);border-radius:8px;padding:8px 12px;margin:10px 0}
+.warn{background:var(--warn);border-left:5px solid #f2a900;padding:10px 14px;border-radius:8px;font-size:15px}
+.vs{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:18px;margin-top:6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px 2px}.fr>span:last-child{padding-top:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.prob{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.prob.ok{border-color:var(--ok);background:var(--okbg)}
+.q{font-size:18px}.q .n{font-weight:700;margin-right:4px}
+.a{font-size:20px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.in{width:3.2em;font-size:18px;padding:3px 4px;border:2px solid var(--line);border-radius:6px;background:var(--card);text-align:center;vertical-align:middle}
+sup .in{font-size:16px;width:2.6em;padding:1px 2px;vertical-align:.6em}
+.in:focus{outline:3px solid var(--blue);outline-offset:1px}
+.in.good{border-color:var(--ok);background:var(--okbg)}.in.wrong{border-color:var(--bad);background:var(--badbg)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn,.chk,.show{border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chk{background:var(--band);color:#fff}
+.show{background:transparent;border:1.5px solid var(--line)}
+.fb{font-size:14px}.fb.good{color:var(--ok);font-weight:600}.fb.bad{color:var(--bad)}
+.chs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.ch.sel{border-color:var(--navy);font-weight:600}
+.ch.sel.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.ch.sel.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+table.xy{border-collapse:collapse;font-size:16px}
+table.xy th,table.xy td{border:1.5px solid var(--soft);padding:3px 10px;text-align:center;min-width:44px;height:34px}
+table.xy th{background:var(--gray)}
+table.xy td.nt{border:0;text-align:left;font-size:14px;color:var(--navy)}
+table.xy .in{width:3.4em}
+svg.graph{max-width:100%;height:auto}
+svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}svg .tk{font-size:10px;fill:var(--soft)}
+.keyonly{display:none}.keyonly.on{display:inline}
+.cmp{border-radius:12px;padding:12px;text-align:center;border:2px solid}
+.cmp.lin{border-color:var(--green)}.cmp.exp{border-color:var(--blue)}.cmp.dec{border-color:var(--red)}
+.ch1{font-weight:700;font-size:16px}.cbig{font-size:18px;margin:4px 0 8px}
+.cmrow{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.order{display:flex;gap:10px;flex-wrap:wrap;background:var(--tint);border:2px solid var(--navy);border-radius:12px;padding:12px}
+.order>div{flex:1 1 180px;text-align:center;font-size:15px}
+.on{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.card{border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.cn{font-weight:700;color:#fff;background:var(--band);border-radius:6px;padding:2px 0;font-size:14px}
+.cw{font-size:14px;margin:8px 0}.cm{font-size:19px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.how div{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.how>div>b:first-child{display:block;color:var(--navy);margin-bottom:2px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--gray);border:1.5px solid var(--line)}
+.btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:17px}
+.ci .a{font-size:17px}
+.sum td,.sum th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.sum{border-collapse:collapse;width:100%;margin:10px 0}
+.name{font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);width:min(100%,320px)}
+textarea.copy{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--gray)}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:10px 12px;z-index:5}
+.pin{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{flex:1 1 300px;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.pbtn{border:0;background:var(--gray);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.pbtn.big{background:var(--band);color:#fff;width:52px;height:52px;font-size:20px}
+.pbtn:focus-visible,.btn:focus-visible,.ch:focus-visible,.chk:focus-visible,nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.spd{border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--card);min-height:44px}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+
+.tools{display:flex;gap:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.tbtn svg{width:18px;height:18px}
+.tbtn[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.dock{position:fixed;top:0;right:0;bottom:var(--pbh,84px);width:430px;max-width:100%;background:var(--card);border-left:1px solid var(--line);box-shadow:-4px 0 14px rgba(0,0,0,.1);z-index:6;display:none;flex-direction:column}
+body.docked .dock{display:flex}
+@media(min-width:1000px){body.docked{padding-right:430px}}
+.phd.wt{padding-top:0}
+@media(max-width:999px){.dock{top:auto;max-height:72vh;width:100%;border-left:0;border-top:1px solid var(--line)}#wbP.open .wbwrap{min-height:42vh}.ckeys button{min-height:36px}.cres{font-size:22px}.calc{padding:8px}}
+.panel{display:none;flex-direction:column;border-bottom:1px solid var(--line);min-height:0}
+.panel.open{display:flex}
+#wbP.open{flex:1}
+.phd{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--gray);flex-wrap:wrap}
+.phd b{flex:1;font-size:15px;color:var(--navy)}
+.ib{border:1.5px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;font-size:14px;padding:0 8px}
+.ib.on{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.sw{width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.sw i{width:18px;height:18px;border-radius:50%;display:block}
+.wbwrap{flex:1;position:relative;min-height:160px;background:#fff}
+.wbwrap.grid{background-color:#fff;background-image:linear-gradient(#e3e7ec 1px,transparent 1px),linear-gradient(90deg,#e3e7ec 1px,transparent 1px);background-size:24px 24px}
+#wb{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.calc{padding:10px}
+.cdisp{background:var(--gray);border-radius:8px;padding:8px 10px;text-align:right;margin-bottom:8px;outline:none}
+.cdisp:focus-visible{outline:3px solid var(--blue)}
+.cexp{font-size:15px;color:var(--soft);min-height:22px;overflow-wrap:anywhere}
+.cres{font-size:26px;font-weight:600;min-height:34px;overflow-wrap:anywhere}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ckeys button{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:17px;cursor:pointer}
+.ckeys .op{background:var(--tint);font-weight:600}
+.ckeys .eq{background:var(--band);color:#fff;border-color:var(--band)}
+.ckeys .fn{font-size:14px}
+@media (max-width:600px){h1{font-size:24px}.slide{padding:16px 12px}.step{grid-template-columns:28px 1fr}.step .sm{grid-column:2}.sh h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.b,.bar i,.hl,.cap .w{transition:none}.shake{animation:none}}
+.in.wide{text-align:left;max-width:100%;font-size:18px;padding:4px 8px}
+.pw{display:inline-flex;flex-direction:column;gap:2px;max-width:100%}
+.pv{font-size:16px;color:var(--soft);min-height:1.4em;padding-left:6px}
+.prob .ln{grid-template-columns:auto 1fr;font-size:16px}
+.red{color:var(--red)}.hlb{color:var(--blue)}
+table.mbox{border-collapse:collapse;font-size:18px}
+table.mbox th{font-weight:600;color:var(--navy);padding:4px 10px;text-align:center}
+table.mbox td{border:2px solid var(--ink);min-width:70px;height:44px;text-align:center;padding:2px 8px;background:var(--card)}
+table.mbox td.k1,span.k1{background:light-dark(#fff1c4,#4a3d10)}
+table.mbox td.k2{background:light-dark(#d9ecff,#173450)}
+span.k1{border-radius:4px;padding:0 2px}
+.polyex{text-align:center;margin:4px 0 8px}
+.pbig{font-size:34px;font-weight:600;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pbig .t{border-bottom:3px solid #9bb3cf;padding:0 4px}.pbig .lc,.pbig .dg{color:var(--blue)}.pbig .cst{color:var(--green)}
+table.vocab{width:100%;border-collapse:collapse;font-size:15px}
+table.vocab td{padding:6px 8px;border-bottom:1px solid var(--line)}
+table.vocab td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+table.vocab td:last-child{font-size:17px}
+table.ntab{border-collapse:collapse;width:100%;font-size:15px}
+table.ntab th{background:var(--band);color:#fff;padding:5px;font-size:14px}
+table.ntab td{border:1px solid var(--line);padding:4px 8px}
+table.ntab td:first-child{text-align:center;font-weight:700;width:38px;color:var(--navy)}
+table.ftab{border-collapse:collapse;font-size:15px;justify-self:center}
+table.ftab th,table.ftab td{border:1px solid var(--line);padding:3px 12px;text-align:center}
+table.ftab th{background:var(--gray)}
+table.ftab tr.win td{background:light-dark(#fff1c4,#4a3d10);font-weight:700}
+.graphnote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;background:var(--gray);border-radius:10px;padding:10px 14px;margin:14px 0}
+.graphnote>div{flex:1 1 220px}
+h3.sub{color:var(--navy);margin:18px 0 0;font-size:18px}
+.rectrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rect{position:relative;width:150px;height:84px;background:var(--tint);border:2px solid var(--navy);margin:0 90px 28px 0;flex:none}
+.rect .rw{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:15px}
+.rect .rh{position:absolute;left:158px;top:30px;font-size:15px;white-space:nowrap}
+.order>div{flex:1 1 140px}
+@media(max-width:600px){.prob .ln{grid-template-columns:1fr;gap:4px}.prob .ln>span:nth-child(odd){font-weight:600;margin-top:6px}}
+.meth{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.mh{font-weight:700;color:var(--navy);margin-bottom:4px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mlist{font-size:16px;line-height:1.9}.mlist .sn{display:inline-flex;width:20px;height:20px;font-size:11px;vertical-align:middle;margin-right:4px}
+.mres{text-align:center;font-size:18px;margin-top:4px}
+.diff{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--warn);border-left:5px solid #f2a900;border-radius:8px;padding:10px 14px;margin:10px 0;text-align:center;font-size:16px;line-height:1.6}
+.diff .ne{font-size:36px;font-weight:700;color:var(--red)}
+@media(max-width:600px){.diff{grid-template-columns:1fr}.diff .ne{font-size:28px;line-height:1}}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.exbox{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.exbox .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr)}
+.exl{display:inline-block;background:#555;color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.exrow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.rt{display:inline-block;position:relative;white-space:nowrap;padding-left:.62em;margin:0 .05em}
+.rt>svg{position:absolute;left:0;top:0;width:.64em;height:100%;overflow:visible}
+.rt>.ov{display:inline-block;border-top:.085em solid currentColor;padding:.05em .1em 0 .08em;line-height:1.12}
+.pk{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.kb{border:1.5px solid var(--line);background:var(--tint);border-radius:8px;min-width:40px;min-height:40px;font-size:18px;font-weight:600;cursor:pointer;flex:none}
+.kb:focus-visible,.cht summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sqs{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px}
+.sqs span{background:var(--tint);border-radius:8px;padding:5px 8px;text-align:center;font-size:17px}
+@media(max-width:480px){.sqs span{font-size:14px;padding:5px 2px}}
+.chw{overflow-x:auto;max-width:100%}
+table.psq{border-collapse:collapse;font-size:14px;margin:0 auto}
+table.psq th,table.psq td{border:1px solid var(--line);padding:4px 7px;text-align:center}
+table.psq th{background:var(--tint)}
+table.psq .win{background:light-dark(#fff1c4,#4a3d10);font-weight:700}
+.cht{border:1.5px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:var(--card)}
+.cht summary{cursor:pointer;font-weight:600;padding:12px 0}
+.cht[open]{padding-bottom:12px}
+svg.tri{max-width:100%;height:auto;display:block;margin:4px auto}
+.exbox .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1.25fr)}
+.rule .rf .fr,.sm .fr,.pt .fr,.q .fr{margin:2px 3px}
+.box .exs+.note,.box .exs+.warn{margin-top:12px}
+@media(max-width:600px){.exbox .step{grid-template-columns:28px 1fr}.exbox .step .sm{grid-column:2}}
+.nw{white-space:nowrap}
+.pv:empty{display:none}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:10px 0}
+.order5{margin:6px 0 4px;padding-left:22px;font-size:16px;line-height:1.5;text-align:left}
+.watch .note{background:var(--card)}
+@media(max-width:600px){table.vocab td:first-child{white-space:normal}}
+.fr{white-space:nowrap}
+.exbox .sm .fr{font-size:.84em}
+.exs:has(.fr sup){grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+.larry{display:flex;align-items:center;justify-content:center;gap:26px;margin:6px 0 18px}
+.larry img{width:min(44%,250px);height:auto;flex:none;animation:mhop .7s ease-out}
+.bub{min-width:0;position:relative;background:var(--card);border:3px solid #c8102e;border-radius:22px;padding:18px 26px;display:flex;flex-direction:column;font-size:20px;font-weight:600}
+.bub .bt{font-size:clamp(25px,6vw,42px);line-height:1.1;font-weight:800;color:#c8102e}
+.bub:before{content:"";position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-11px;background:inherit;border:solid #c8102e;border-width:0 0 3px 3px;transform:rotate(45deg)}
+@media(max-width:600px){.larry{gap:18px}.bub{padding:12px 14px;font-size:16px}}
+@keyframes mhop{0%{transform:translateY(24px) rotate(-5deg);opacity:0}60%{transform:translateY(-10px) rotate(3deg);opacity:1}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.larry img{animation:none}}
+.bub .by{font-size:.8em;font-weight:500;color:var(--soft);margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="htop">
+    <div><div class="course">Foundations Alg 1 Sem 2</div><h1>Unit 9: Radicals &amp; Solving Quadratics</h1></div>
+    <div class="score" id="score">Solved 0 / 0</div>
+  </div>
+  <div class="pkr"><span aria-hidden="true">📝</span><span><b>Fill in your notes packet as you watch.</b> No packet? <a href="packet/Unit9_Notes_Student.pdf" target="_blank" rel="noopener">Open the printable packet</a></span></div>
+  <nav id="nav" aria-label="Lessons"></nav>
+</div></header>
+<main id="main"><div class="slide">Loading the lesson…</div></main>
+
+<aside class="dock" id="dock" aria-label="Tools">
+  <section class="panel" id="calcP" aria-label="Calculator">
+    <div class="phd"><b>Calculator</b><button type="button" class="ib" data-close="calc" aria-label="Close calculator">✕</button></div>
+    <div class="calc">
+      <div class="cdisp" id="cdisp" tabindex="0" aria-label="Calculator display. You can type here."><div class="cexp" id="cexp"></div><div class="cres" id="cres" aria-live="polite">0</div></div>
+      <div class="ckeys" id="ckeys"></div>
+    </div>
+  </section>
+  <section class="panel" id="wbP" aria-label="Whiteboard">
+    <div class="phd"><b>Whiteboard</b><button type="button" class="ib" data-close="wb" aria-label="Close whiteboard">✕</button></div>
+    <div class="phd wt">
+      <button type="button" class="ib sw on" data-col="#1d1d1f" aria-label="Black pen"><i style="background:#1d1d1f"></i></button>
+      <button type="button" class="ib sw" data-col="#1565c0" aria-label="Blue pen"><i style="background:#1565c0"></i></button>
+      <button type="button" class="ib sw" data-col="#c62828" aria-label="Red pen"><i style="background:#c62828"></i></button>
+      <button type="button" class="ib" data-tool="erase">Eraser</button>
+      <button type="button" class="ib" id="wbGrid" aria-pressed="false">Grid</button>
+      <button type="button" class="ib" id="wbUndo">Undo</button>
+      <button type="button" class="ib" id="wbClear">Clear</button></div>
+    <div class="wbwrap" id="wbWrap"><canvas id="wb" aria-label="Whiteboard drawing area"></canvas></div>
+  </section>
+</aside>
+<div class="player" role="region" aria-label="Narration">
+  <div class="pin">
+    <button class="pbtn" id="prevB" aria-label="Previous sentence" title="Previous sentence">⏮</button>
+    <button class="pbtn big" id="playB" aria-label="Play narration" title="Play">▶</button>
+    <button class="pbtn" id="nextB" aria-label="Next sentence" title="Next sentence">⏭</button>
+    <div class="cap" id="cap" aria-live="polite">Press ▶ to hear this page read to you.</div>
+    <select class="spd" id="spd" aria-label="Speed"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+    <button class="lnk" id="allB">Show all steps</button>
+    <div class="tools"><button type="button" class="tbtn" id="wbB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>Whiteboard</button><button type="button" class="tbtn" id="calcB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculator</button></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=a=>{const w=Math.max(2.2,a.split('|')[0].length*.7+1.6);return `<input class="in" data-a="${esc(a)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer">`};
+// template: ^{ans} -> superscript blank, {ans} -> blank, ^(...) or ^n -> superscript
+const RT=h=>`<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.6,12.6 L2.6,11 L5.6,19 L10,.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="ov">${h}</span></span>`;
+// √[...] or √12 or √x -> drawn radical
+const T=s=>s.replace(/([−±]?\d*)(?:√\[([^\]]*)\]|√(\d+|[a-z]))/g,(m,c,a,b)=>c?`<span class="nw">${c}${RT(a??b)}</span>`:RT(a??b)).replace(/\^\{([^}]*)\}/g,(m,a)=>`<sup>${inp(a)}</sup>`).replace(/\{([^}]*)\}/g,(m,a)=>inp(a)).replace(/\^\(([^)]*)\)|\^([−-]?\d+)/g,(m,a,b)=>`<sup>${a??b}</sup>`);
+const step=(n,l,m,b)=>`<div class="step b" data-b="${b}"><span class="sn">${n}</span><span class="sl">${T(l)}</span><span class="sm">${T(m)}</span></div>`;
+const res=(h,b)=>`<div class="res b" data-b="${b}">Answer: <span class="boxed">${T(h)}</span></div>`;
+const rule=(big,f,extra,b)=>`<div class="rule b" data-b="${b}"><div class="rbig">${T(big)}</div>${f?`<div class="rf">${T(f)}</div>`:''}${extra?`<div class="why">${T(extra)}</div>`:''}</div>`;
+const chs=(opts,ok)=>`<span class="chs" data-ok="${ok}">${opts.map(o=>`<button type="button" class="ch" data-v="${o}">${o}</button>`).join('')}</span>`;
+let SID='';
+const prob=({n,q,a='',hint='',wide=false})=>`<div class="prob" data-id="${SID}-${n}" data-hint="${esc(hint)}"${wide?' style="grid-column:1/-1"':''}>
+  <div class="q"><span class="n">${n}.</span>${T(q)}</div>${a?`<div class="a">${a}</div>`:''}
+  <div class="ctl">${a.includes('<input')?'<button type="button" class="chk">Check</button>':''}<button type="button" class="show" hidden>Show answer</button><span class="fb" role="status"></span></div></div>`;
+const turn=(ps,label='Your Turn')=>`<div class="box turn"><div class="tag">${label}</div><div class="grid">${ps.map(prob).join('')}</div></div>`;
+let WI=0;
+const more=exs=>!exs||!exs.length?'':`<div class="more"><button type="button" class="btn moreB" aria-expanded="false">➕ Need more examples? Show ${exs.length} more</button>
+ <div class="moreL" hidden><div class="why" style="text-align:left">Try each step on paper first, then press <b>Next step</b> to check yourself.</div>
+ ${exs.map((e,i)=>`<div class="mex"><div class="pt">Example ${i+1}: ${T(e.q)}</div>
+  ${e.s.map(([l,m],j)=>`<div class="step mstep" hidden><span class="sn">${j+1}</span><span class="sl">${T(l)}</span><span class="sm">${T(m)}</span></div>`).join('')}
+  <div class="res mstep" hidden>Answer: <span class="boxed">${T(e.a)}</span></div>
+  <div class="ctl"><button type="button" class="chk nxs">Next step</button><button type="button" class="show alls">Show all steps</button></div></div>`).join('')}</div></div>`;
+const watch=(inner,exs)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}${more(exs)}</div>`;
+
+/* ---------- Unit 9 helpers ---------- */
+// answer box for radicals. a = "rad:4√3", "rad:±2√5", or a list "rad:7/2,-3"
+const pin=(a,w)=>{const show=a.replace(/^\w+:/,'').replace(/,(?=\S)/g,', ');w=w||Math.max(6,show.length*.7+3);
+  return `<span class="pw"><span class="pk"><input class="in wide" data-a="${esc(a)}" data-show="${esc(show)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer"><button type="button" class="kb" data-k="√" aria-label="Type a square root sign">√</button><button type="button" class="kb" data-k="±" aria-label="Type plus or minus">±</button></span><span class="pv" aria-hidden="true"></span></span>`};
+const lab=(l,h)=>`<span>${l}</span><span>${h}</span>`;
+const lns=(...rows)=>`<div class="ln">${rows.join('')}</div>`;
+const exb=(name,b,q,body)=>`<div class="exbox"><div class="exl">${name}</div><div class="pt b" data-b="${b}">${T(q)}</div>${body}</div>`;
+// right triangle: base, height, slanted side; corner = where the right angle is
+const tri=({base,side,hyp,corner='left',w=170,h=110,name})=>{const L=corner==='left',x0=36,y1=h+12,x1=x0+w,cx=L?x0:x1,ox=L?x1:x0,q=L?12:-12;
+  return `<svg class="tri" width="${w+84}" height="${h+42}" viewBox="0 0 ${w+84} ${h+42}" role="img" aria-label="${name||`Right triangle: bottom ${base}, side ${side}, longest side ${hyp}`}"><path d="M${cx},12 L${cx},${y1} L${ox},${y1} Z" fill="var(--tint)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M${cx+q},${y1} v-12 h${-q}" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <g font-size="17" font-weight="600" fill="currentColor"><text x="${(x0+x1)/2}" y="${y1+22}" text-anchor="middle">${base}</text><text x="${L?cx-8:cx+8}" y="${h/2+18}" text-anchor="${L?'end':'start'}">${side}</text><text x="${(x0+x1)/2+(L?10:-10)}" y="${h/2+4}" text-anchor="${L?'start':'end'}">${hyp}</text></g></svg>`};
+// Perfect Squares chart
+const PCOL=[2,3,5,6,7,10,11,13,14,15,17];
+const chart=(rows=20,cols=PCOL,win)=>`<div class="chw"><table class="psq"><tr><th>PS</th><th>${T('√[#]')}</th>${cols.map(c=>`<th${win&&win[1]===c?' class="win"':''}>${T('√'+c)}</th>`).join('')}</tr>${Array.from({length:rows-1},(_,i)=>i+2).map(r=>`<tr><th${win&&win[0]===r?' class="win"':''}>${r}</th><th${win&&win[0]===r?' class="win"':''}>${T('√'+r*r)}</th>${cols.map(c=>{const v=r*r*c;return `<td${win&&win[0]===r&&win[1]===c?' class="win"':''}>${v<=1000?v:''}</td>`}).join('')}</tr>`).join('')}</table></div>`;
+const chartBtn=()=>`<details class="cht"><summary>📊 Open the Perfect Squares chart</summary><p class="why" style="text-align:left">Find your number in the chart. Go <b>left</b> for the perfect square and <b>up</b> for what's left.</p>${chart()}</details>`;
+const QF=fr('−b ± √[b^2 − 4ac]','2a');
+const abc=(a,b,c)=>`<span class="abc"><b>a</b> = ${a} &nbsp; <b>b</b> = ${b} &nbsp; <b>c</b> = ${c}</span>`;
+
+/* ---------- slides ---------- */
+const S=[];
+const NAV={start:'Start',squares:'9.1 Squares & radicals',simplify:'9.1 Simplifying',multiply:'9.2 Multiplying',addsub:'9.3 Like radicals',addsub2:'9.3 Simplify first',review:'9.4 Review',divide:'9.5 Dividing',divide2:'9.5 More dividing',quiz1:'9.7 Quiz 1',radeq:'9.8 Squaring both sides',radeq2:'9.8 Check your answer',roots:'9.9 Square roots',pythag:'9.9 Pythagorean',qform:'9.10 Quadratic formula',qform2:'9.10 Practice',summary:'Summary',quiz2:'9.12 Quiz 2',finish:'Finish'};
+const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
+
+SID='start';
+add('start','9','Start here',`
+<p style="font-size:18px;margin-top:0">These are the Unit 9 notes, read out loud. Use them if you missed class or want a redo.</p>
+<div class="packet"><span class="pi" aria-hidden="true">📝</span><div><b>Get your Unit 9 notes packet before you press ▶.</b> Complete it as you watch: copy each example and each step into your packet as it shows up. <a href="packet/Unit9_Notes_Student.pdf" target="_blank" rel="noopener">Print or open the packet</a></div></div>
+<div class="how">
+  <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
+  <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
+  <div><b>3. Practice more</b>At the end of each lesson (9.1, 9.2, and so on), the video stops. Go to your <b>practice packet</b> and practice what you learned.</div>
+  <div><b>4. Show your teacher</b>At a quiz page, ask your teacher for the quiz. Finish at the last page and copy your score.</div>
+</div>
+<div class="note"><b>How to type your answers</b><br>Square root: press the <b>√</b> button next to the box &nbsp;→&nbsp; <b>4√3</b> shows as ${T('4√3')}<br>Plus or minus: press the <b>±</b> button &nbsp;→&nbsp; <b>±7</b><br>Fractions: use <b>/</b> &nbsp;→&nbsp; <b>√6/2</b> &nbsp;&nbsp; More than one answer: use commas &nbsp;→&nbsp; <b>5, -2</b></div>
+<h3 style="color:var(--navy);margin:18px 0 8px">Unit 9 cheat sheet</h3>
+<div class="cards">
+  <div class="card"><div class="cn">Simplify</div><div class="cw">Pull out the biggest<br><b>perfect square</b></div><div class="cm">${T('√48<br>= 4√3')}</div></div>
+  <div class="card"><div class="cn">Multiply</div><div class="cw"><b>Outside × outside</b><br>inside × inside</div><div class="cm">${T('2√2 · 3√5<br>= 6√10')}</div></div>
+  <div class="card"><div class="cn">Add / Subtract</div><div class="cw">Only <b>like radicals</b><br>(same inside)</div><div class="cm">${T('2√7 + 3√7<br>= 5√7')}</div></div>
+  <div class="card"><div class="cn">Divide</div><div class="cw"><b>No radical</b><br>on the bottom</div><div class="cm">${T(fr('√7','√2')+' = '+fr('√14',2))}</div></div>
+  <div class="card"><div class="cn">Solve</div><div class="cw">Undo a square with<br>a square root: <b>±</b></div><div class="cm">${T('x^2 = 49<br>x = ±7')}</div></div>
+</div>`,[
+{s:"Welcome to Unit 9, Radicals and Solving Quadratics."},
+{s:"Before you start, get out your Unit 9 notes packet. Fill it in as you watch. Copy each example and each step into your packet as it shows up."},
+{s:"On every page, press play to hear the lesson. The steps will show up one at a time."},
+{s:"Then you get to practice. Type your answer in the box and press Check. If you get stuck, you'll get a hint."},
+{s:"To type a square root, press the square root button next to the answer box. There's a plus or minus button too. Use a slash for fractions, and commas between answers."},
+{s:"At the end, copy your score and send it to your teacher. Press Next to start lesson 9.1."}]);
+
+SID='n91a';
+add('squares','9.1','Perfect squares & radicals',`
+${rule('<u>Perfect square</u>: a number times itself','5 · 5 = 25 &nbsp; or &nbsp; 5^2 = 25','So 25 is a perfect square.',1)}
+<div class="b" data-b="2"><h3 class="sub" style="margin-bottom:8px">Perfect squares to know</h3>
+<div class="sqs">${Array.from({length:20},(_,i)=>`<span>${T((i+1)+'^2')} = <b>${(i+1)**2}</b></span>`).join('')}</div></div>
+<div class="two" style="margin-top:14px">
+ <div class="cmp lin b" data-b="3"><div class="ch1">Squaring</div><div class="cbig">${T('5^2 = 25')}</div></div>
+ <div class="cmp exp b" data-b="4"><div class="ch1">Radical (square root)</div><div class="cbig">${T('√25 = 5')}</div><div class="why">It "unsquares" a number.</div></div></div>
+<div class="note b" data-b="5"><b>Inverse operations</b> undo each other: + and −, × and ÷, squaring and square roots.</div>
+<div class="warn b" data-b="6"><b>Try your calculator:</b> ${T('√4 = 2 and √9 = 3, but √7 = 2.6457513…')} The decimal never ends, so we <b>simplify</b> radicals instead.</div>
+${turn([
+ {n:1,q:'√49',a:T('{7}'),hint:'What number times itself is 49?'},
+ {n:2,q:'√121',a:T('{11}'),hint:'Look at the perfect squares list. Which number squared is 121?'},
+ {n:3,q:'√400',a:T('{20}'),hint:'Look at the last perfect square on the list.'}])}`,[
+{s:"Lesson 9.1. Perfect squares and radicals."},
+{b:1,s:"A perfect square is a number you get by multiplying a number by itself. 5 times 5 is 25, so 25 is a perfect square."},
+{b:2,s:"Here are the first 20 perfect squares. Fill in this list in your packet. You'll use it all unit long. Pause the video if you need more time."},
+{b:3,s:"Squaring 5 gives you 25."},
+{b:4,s:"A radical goes the other way. It unsquares a number. The square root of 25 is 5."},
+{b:5,s:"Squaring and square roots are inverse operations. They undo each other, just like adding and subtracting, or multiplying and dividing."},
+{b:6,s:"Now pick up a calculator. The square root of 4 is 2, and the square root of 9 is 3. But the square root of 7 is a decimal that never ends. That's why we learn to simplify radicals."},
+{s:"Your turn. Try problems 1, 2, and 3. Use your list of perfect squares."}]);
+
+SID='n91b';
+add('simplify','9.1','Simplifying radicals',`
+${rule('Split the radical: biggest <u>perfect square</u> × what\'s left','√54 = √9 · √6','<b>Radicand</b>: the number under the radical sign. In √54, the radicand is 54.',1)}
+${watch(`<div class="rectrow"><div style="flex:1 1 320px"><div class="pt b" data-b="2">${T('√54')}</div>
+${step(1,'Is 54 a perfect square?','No, so split it',3)}${step(2,'Biggest perfect square that goes into 54','9, because 9 · 6 = 54',4)}${step(3,'Split the radical','√9 · √6',5)}${step(4,'Take the root of the perfect square','3 · √6',6)}${res('3√6',7)}</div>
+<div class="b" data-b="4">${chart(3,[2,3,5,6],[3,6])}<div class="why">Find 54. Go left: 9. Go up: 6.</div></div></div>`,[
+ {q:'√72',s:[['Biggest perfect square that goes into 72','36, because 36 · 2 = 72'],['Split the radical','√36 · √2'],['Take the root','6 · √2']],a:'6√2'},
+ {q:'√98',s:[['Biggest perfect square that goes into 98','49, because 49 · 2 = 98'],['Split the radical','√49 · √2'],['Take the root','7 · √2']],a:'7√2'}])}
+${watch(`<div class="exs">
+ ${exb('Example A',8,'√100',res('10',8))}
+ ${exb('Example B',9,'√48',step(1,'Split it','√16 · √3',10)+step(2,'Take the root','4 · √3',11)+res('4√3',11))}
+ ${exb('Example C',12,'3√120',step(1,'Split it','3 · √4 · √30',13)+step(2,'Take the root','3 · 2 · √30',14)+step(3,'Multiply the outside','6√30',15)+res('6√30',15))}</div>
+<div class="note b" data-b="15">A number already in front? <b>Multiply</b> it by the number that comes out.</div>`,[
+ {q:'5√12',s:[['Split it','5 · √4 · √3'],['Take the root','5 · 2 · √3'],['Multiply the outside','5 · 2 = 10']],a:'10√3'},
+ {q:'−√45',s:[['Split it (keep the −)','−√9 · √5'],['Take the root','−3 · √5']],a:'−3√5'}])}
+${chartBtn()}
+${turn([
+ {n:1,q:'√8',a:pin('rad:2√2'),hint:'4 · 2 = 8, and 4 is a perfect square.'},
+ {n:2,q:'√20',a:pin('rad:2√5'),hint:'4 · 5 = 20, and 4 is a perfect square.'},
+ {n:3,q:'−2√144',a:pin('rad:-24'),hint:'144 is a perfect square: √144 = 12. Then multiply by −2.'},
+ {n:4,q:'√343',a:pin('rad:7√7'),hint:'49 · 7 = 343.'},
+ {n:5,q:'−√75',a:pin('rad:-5√3'),hint:'25 · 3 = 75. Keep the negative in front.'},
+ {n:6,q:'√300',a:pin('rad:10√3'),hint:'100 · 3 = 300.'}])}`,[
+{s:"Still lesson 9.1. Simplifying radicals."},
+{b:1,s:"The number under the radical sign is called the radicand. To simplify, split it into the biggest perfect square, times what's left."},
+{b:2,s:"Let's simplify the square root of 54."},
+{b:3,s:"Step 1. Is 54 a perfect square? No. So we need to split it."},
+{b:4,s:"Step 2. Find the biggest perfect square that goes into 54. You can use the chart at the back of your packet. Find 54, go left to 9, and go up to 6. 9 times 6 is 54."},
+{b:5,s:"Step 3. Split the radical. The square root of 9, times the square root of 6."},
+{b:6,s:"Step 4. Take the square root of the perfect square. The square root of 9 is 3."},
+{b:7,s:"The answer is 3 square root of 6. The 3 goes on the outside. The 6 stays inside, because it has no perfect square in it."},
+{b:8,s:"Example A. The square root of 100. That's already a perfect square, so the answer is just 10."},
+{b:9,s:"Example B. The square root of 48."},
+{b:10,s:"16 times 3 is 48, so split it into the square root of 16, times the square root of 3."},
+{b:11,s:"The square root of 16 is 4. The answer is 4 square root of 3."},
+{b:12,s:"Example C. 3 square root of 120. There's already a 3 in front."},
+{b:13,s:"4 times 30 is 120, so split it. Keep the 3 in front."},
+{b:14,s:"The square root of 4 is 2. Now we have 3 times 2, times the square root of 30."},
+{b:15,s:"Multiply the numbers on the outside. 3 times 2 is 6. The answer is 6 square root of 30."},
+{s:"Your turn. Try problems 1 through 6. Open the chart if you need help finding the perfect square."}]);
+
+SID='n92';
+add('multiply','9.2','Multiplying radicals',`
+${rule('<u>Outside × outside</u>. &nbsp;<u>Inside × inside</u>.','2√2 · 3√5 = 6√10','Then simplify the radical if you can.',1)}
+${watch(`<div class="pt b" data-b="2">${T('−8√3 · 5√6')}</div>
+${step(1,'Multiply the outside','−8 · 5 = −40',3)}${step(2,'Multiply the inside','√3 · √6 = √18',4)}${step(3,'Simplify the radical','√18 = √9 · √2 = 3√2',5)}${step(4,'Multiply the outside again','−40 · 3 = −120',6)}${res('−120√2',7)}`,[
+ {q:'4√3 · 2√4',s:[['Outside','4 · 2 = 8'],['Inside','√3 · √4 = √12'],['Simplify','√12 = √4 · √3 = 2√3'],['Outside again','8 · 2 = 16']],a:'16√3'},
+ {q:'−√7 · 4√6',s:[['Outside (−√7 means −1√7)','−1 · 4 = −4'],['Inside','√7 · √6 = √42'],['Can √42 simplify?','No, no perfect square goes into 42']],a:'−4√42'}])}
+${watch(`<div class="exs">
+ ${exb('Example A',8,'2√2 · 3√5',step(1,'Outside','2 · 3 = 6',9)+step(2,'Inside','√2 · √5 = √10',9)+res('6√10',9))}
+ ${exb('Example B',10,'3√6 · (−√3)',step(1,'Outside','3 · (−1) = −3',11)+step(2,'Inside','√6 · √3 = √18',11)+step(3,'Simplify','−3 · 3√2',12)+res('−9√2',12))}</div>`)}
+${turn([
+ {n:1,q:'9√2 · 2√9',a:pin('rad:54√2'),hint:'Outside: 9 · 2 = 18. And √9 is just 3. So 18 · 3 · √2.'},
+ {n:2,q:'−5√10 · (−2√5)',a:pin('rad:50√2'),hint:'Outside: −5 · −2 = 10. Inside: √50 = √25 · √2 = 5√2. Then 10 · 5.'},
+ {n:3,q:'−8√3 · 5√5',a:pin('rad:-40√15'),hint:'Outside: −8 · 5. Inside: 3 · 5 = 15. No perfect square goes into 15.'},
+ {n:4,q:'3√7 · 7√3',a:pin('rad:21√21'),hint:'Outside: 3 · 7. Inside: 7 · 3. No perfect square goes into 21.'}])}
+${rule('Squaring undoes a square root.','(√5)^2 = √5 · √5 = 5','',13)}
+${watch(`<div class="exs">
+ ${exb('Example C',14,'(√1738)^2',step(1,'They undo each other','1738',14)+res('1738',14))}
+ ${exb('Example D',15,'(2√5)^2',step(1,'Square each part','2^2 · (√5)^2',16)+step(2,'Simplify','4 · 5',17)+res('20',17))}</div>`)}
+${turn([
+ {n:5,q:'3√6 · 2√6',a:pin('rad:36'),hint:'Outside: 3 · 2 = 6. Inside: √6 · √6 = 6. Then 6 · 6.'},
+ {n:6,q:'−√2 · (−√2)',a:pin('rad:2'),hint:'Negative times negative is positive. And √2 · √2 = 2.'}])}`,[
+{s:"Lesson 9.2. Multiplying radicals."},
+{b:1,s:"Here's the rule. Multiply the outside numbers together. Multiply the inside numbers together. Then simplify the radical if you can."},
+{b:2,s:"Example. Negative 8 square root of 3, times 5 square root of 6."},
+{b:3,s:"Step 1. Multiply the outside numbers. Negative 8 times 5 is negative 40."},
+{b:4,s:"Step 2. Multiply the inside numbers. 3 times 6 is 18, so we have the square root of 18."},
+{b:5,s:"Step 3. Simplify the radical. 18 is 9 times 2, so the square root of 18 is 3 square root of 2."},
+{b:6,s:"Step 4. A 3 came out, so multiply it by the outside number. Negative 40 times 3 is negative 120."},
+{b:7,s:"The answer is negative 120 square root of 2."},
+{b:8,s:"Example A. 2 square root of 2, times 3 square root of 5."},
+{b:9,s:"Outside, 2 times 3 is 6. Inside, 2 times 5 is 10. The answer is 6 square root of 10. It can't be simplified."},
+{b:10,s:"Example B. 3 square root of 6, times negative square root of 3."},
+{b:11,s:"When there's no number in front, it's a 1. So the outside is 3 times negative 1, which is negative 3. The inside is the square root of 18."},
+{b:12,s:"The square root of 18 is 3 square root of 2. Negative 3 times 3 is negative 9. The answer is negative 9 square root of 2."},
+{s:"Your turn. Try problems 1 through 4."},
+{b:13,s:"Here's a shortcut. Squaring undoes a square root. The square root of 5, squared, is just 5."},
+{b:14,s:"Example C. The square root of 1738, squared. They undo each other, so the answer is 1738."},
+{b:15,s:"Example D. 2 square root of 5, all squared."},
+{b:16,s:"Square each part. 2 squared, times the square root of 5 squared."},
+{b:17,s:"That's 4 times 5, which is 20."},
+{s:"Your turn. Try problems 5 and 6. Watch for the same radical times itself."}]);
+
+SID='n93a';
+add('addsub','9.3','Adding & subtracting like radicals',`
+<div class="two b" data-b="1"><div class="cmp lin"><div class="ch1">Like terms</div><div class="cbig">4y + 5x − 2x<br><b>= 4y + 3x</b></div></div>
+<div class="cmp exp"><div class="ch1">Like radicals</div><div class="cbig">${T('4√7 + 5√2 − 2√2')}<br><b>${T('= 4√7 + 3√2')}</b></div></div></div>
+${rule('Same radical? Add or subtract the <u>outside</u> numbers.','2√7 + 3√7 = 5√7','The number under the radical <b>does not change</b>.',2)}
+${watch(`<div class="exs">
+ ${exb('Example A',3,'√5 + 3√5',step(1,'No number in front? It\'s a 1','1√5 + 3√5',4)+step(2,'Add the outside','1 + 3 = 4',5)+res('4√5',5))}
+ ${exb('Example B',6,'4√6 − √6 + 8√5',step(1,'Combine the √6\'s','4√6 − 1√6 = 3√6',7)+step(2,'√5 is a different radical','Leave it alone',8)+res('3√6 + 8√5',8))}
+ ${exb('Example C',9,'√10 − 2√10 + 7√9',step(1,'√9 is a perfect square','7 · 3 = 21',10)+step(2,'Combine the √10\'s','1√10 − 2√10 = −√10',11)+res('−√10 + 21',12))}</div>`,[
+ {q:'7√3 − 2√3',s:[['Same radical?','Yes, both are √3'],['Subtract the outside','7 − 2 = 5']],a:'5√3'},
+ {q:'6√11 + √2 − 4√11',s:[['Combine the √11\'s','6√11 − 4√11 = 2√11'],['√2 is different','Leave it alone']],a:'2√11 + √2'}])}
+${turn([
+ {n:1,q:'2√7 − 5√7',a:pin('rad:-3√7'),hint:'Same radical, so subtract the outside: 2 − 5.'},
+ {n:2,q:'3√6 + √6 − 5√6',a:pin('rad:-√6'),hint:'√6 means 1√6. So 3 + 1 − 5 = −1.'}])}`,[
+{s:"Lesson 9.3. Adding and subtracting radicals."},
+{b:1,s:"This works just like combining like terms. 5 x minus 2 x is 3 x, and the 4 y stays by itself. In the same way, 5 square root of 2 minus 2 square root of 2 is 3 square root of 2, and the square root of 7 stays by itself."},
+{b:2,s:"So here's the rule. If the radicals are the same, add or subtract the outside numbers. The number under the radical does not change."},
+{b:3,s:"Example A. The square root of 5, plus 3 square root of 5."},
+{b:4,s:"If there's no number in front, it's a 1. So this is 1 square root of 5, plus 3 square root of 5."},
+{b:5,s:"1 plus 3 is 4. The answer is 4 square root of 5."},
+{b:6,s:"Example B. 4 square root of 6, minus square root of 6, plus 8 square root of 5."},
+{b:7,s:"The first two match. 4 minus 1 is 3, so that's 3 square root of 6."},
+{b:8,s:"The square root of 5 is a different radical, so leave it alone. The answer is 3 square root of 6, plus 8 square root of 5."},
+{b:9,s:"Example C. The square root of 10, minus 2 square root of 10, plus 7 square root of 9."},
+{b:10,s:"The square root of 9 is 3, and 7 times 3 is 21. That part is just a number now."},
+{b:11,s:"Now combine the matching radicals. 1 minus 2 is negative 1, so that's negative square root of 10."},
+{b:12,s:"The answer is negative square root of 10, plus 21. You can also write it as 21 minus square root of 10."},
+{s:"Your turn. Try problems 1 and 2."}]);
+
+SID='n93b';
+add('addsub2','9.3','Simplify first, then add or subtract',`
+${rule('Radicals don\'t match? <u>Simplify each one first</u>.','','<b>1</b> Simplify each radical &nbsp; <b>2</b> Combine the ones that match',1)}
+${watch(`<div class="pt b" data-b="2">${T('6√50 − 2√8')}</div>
+${step(1,'Split each radical','6 · √25 · √2 − 2 · √4 · √2',3)}${step(2,'Take the roots','6 · 5 · √2 − 2 · 2 · √2',4)}${step(3,'Multiply the outside','30√2 − 4√2',5)}${step(4,'Now they match. Subtract','30 − 4 = 26',6)}${res('26√2',6)}`,[
+ {q:'√12 + √27',s:[['Split each radical','√4 · √3 + √9 · √3'],['Take the roots','2√3 + 3√3'],['Add the outside','2 + 3 = 5']],a:'5√3'},
+ {q:'5√18 − √32',s:[['Split each radical','5 · √9 · √2 − √16 · √2'],['Take the roots','5 · 3√2 − 4√2 = 15√2 − 4√2'],['Subtract the outside','15 − 4 = 11']],a:'11√2'}])}
+${watch(`<div class="pt b" data-b="7">${T('√20 + √125')}</div>
+${step(1,'Split each radical','√4 · √5 + √25 · √5',8)}${step(2,'Take the roots','2√5 + 5√5',9)}${step(3,'Add the outside','2 + 5 = 7',10)}${res('7√5',10)}`)}
+${chartBtn()}
+${turn([
+ {n:3,q:'6√128 − 24√8',a:pin('rad:0'),hint:'√128 = 8√2, so 6 · 8√2 = 48√2. And √8 = 2√2, so 24 · 2√2 = 48√2. Now subtract.'},
+ {n:4,q:'−3√27 − 2√12 + 5√8',a:pin('rad:-13√3+10√2'),hint:'√27 = 3√3, √12 = 2√3, √8 = 2√2. So −9√3 − 4√3 + 10√2. Combine the √3\'s.'},
+ {n:5,q:'√50 + √98 + √50 + √100',a:pin('rad:17√2+10'),hint:'5√2 + 7√2 + 5√2 + 10. The 10 is just a number, so it stays separate.'}])}`,[
+{s:"Lesson 9.3, continued. What if the radicals don't match?"},
+{b:1,s:"Simplify each radical first. Then combine the ones that match."},
+{b:2,s:"Example. 6 square root of 50, minus 2 square root of 8. They don't match yet."},
+{b:3,s:"Step 1. Split each radical. 50 is 25 times 2. 8 is 4 times 2."},
+{b:4,s:"Step 2. Take the roots. The square root of 25 is 5, and the square root of 4 is 2."},
+{b:5,s:"Step 3. Multiply the outside numbers. 6 times 5 is 30. 2 times 2 is 4."},
+{b:6,s:"Step 4. Now they match. 30 minus 4 is 26. The answer is 26 square root of 2."},
+{b:7,s:"One more. The square root of 20, plus the square root of 125."},
+{b:8,s:"20 is 4 times 5. 125 is 25 times 5."},
+{b:9,s:"Take the roots. That's 2 square root of 5, plus 5 square root of 5."},
+{b:10,s:"2 plus 5 is 7. The answer is 7 square root of 5."},
+{s:"Your turn. Try problems 3, 4, and 5. Simplify every radical first."}]);
+
+SID='n94';
+add('review','9.4','Review of radicals',`
+<div class="three">
+ <div class="cmp lin b" data-b="1"><div class="ch1">9.1 Simplify</div><ol class="order5"><li>Find the biggest perfect square</li><li>Take its root</li><li>Multiply the outside if needed</li></ol></div>
+ <div class="cmp exp b" data-b="2"><div class="ch1">9.2 Multiply</div><ol class="order5"><li>Outside × outside</li><li>Inside × inside</li><li>Simplify</li></ol></div>
+ <div class="cmp dec b" data-b="3"><div class="ch1">9.3 Add / subtract</div><ol class="order5"><li>Simplify <b>each</b> radical</li><li>Combine the radicals that match</li></ol></div></div>
+${watch(`<div class="pt b" data-b="4">Which one do I use?</div>
+${step(1,'One radical by itself','√162 → simplify',5)}${step(2,'A multiplication dot between them','2√5 · 4√10 → multiply',6)}${step(3,'A + or − between them','√5 − 6√80 → add or subtract',7)}`,[
+ {q:'√200',s:[['One radical, so simplify','√100 · √2'],['Take the root','10 · √2']],a:'10√2'},
+ {q:'3√2 · 5√6',s:[['Dot, so multiply. Outside','3 · 5 = 15'],['Inside','√2 · √6 = √12'],['Simplify','√12 = 2√3, so 15 · 2√3']],a:'30√3'},
+ {q:'4√3 + √75',s:[['Plus, so simplify each one','√75 = 5√3'],['Combine','4√3 + 5√3']],a:'9√3'}])}
+${chartBtn()}
+${turn([
+ {n:1,q:'√162',a:pin('rad:9√2'),hint:'81 · 2 = 162.'},
+ {n:2,q:'−5√18',a:pin('rad:-15√2'),hint:'√18 = 3√2. Then multiply the outside: −5 · 3.'},
+ {n:3,q:'2√5 · 4√10',a:pin('rad:40√2'),hint:'Outside: 2 · 4 = 8. Inside: √50 = 5√2. Then 8 · 5.'},
+ {n:4,q:'√5 − 6√80 + √45',a:pin('rad:-20√5'),hint:'√80 = 4√5, so 6√80 = 24√5. √45 = 3√5. So 1√5 − 24√5 + 3√5.'}])}`,[
+{s:"Lesson 9.4. Let's review what we know about radicals."},
+{b:1,s:"To simplify, find the biggest perfect square and take its root. If there's already a number outside, multiply."},
+{b:2,s:"To multiply, go outside times outside, and inside times inside. Then simplify."},
+{b:3,s:"To add or subtract, simplify each radical. Then combine the radicals that match."},
+{b:4,s:"How do you know which one to use? Look at the problem."},
+{b:5,s:"If there's just one radical, simplify it."},
+{b:6,s:"If there's a multiplication dot, multiply."},
+{b:7,s:"If there's a plus or a minus between radicals, simplify each one, then add or subtract."},
+{s:"Your turn. Try problems 1 through 4."}]);
+
+SID='n95a';
+add('divide','9.5','Dividing radicals',`
+<table class="vocab b" data-b="1"><tr><td>Numerator</td><td>the <b>top</b> of a fraction</td><td>${T(fr('<b class="hlb">√7</b>','√2'))}</td></tr><tr><td>Denominator</td><td>the <b>bottom</b> of a fraction</td><td>${T(fr('√7','<b class="hlb">√2</b>'))}</td></tr><tr><td>Rationalize the denominator</td><td>rewrite it with <b>no radical on the bottom</b></td><td>${T(fr('√7','√2')+' → '+fr('√14',2))}</td></tr></table>
+${turn([
+ {n:1,q:'√11 · √11',a:T('{11}'),hint:'A square root times itself is just the number inside.'},
+ {n:2,q:'√24 · √24',a:T('{24}'),hint:'A square root times itself is just the number inside.'}],'Your Turn: warm up')}
+${rule('<u>No radicals on the bottom</u> of a fraction!','','<b>1</b> Simplify what you can &nbsp; <b>2</b> Radical still on the bottom? Multiply <b>top and bottom</b> by it &nbsp; <b>3</b> Simplify',2)}
+${watch(`<div class="pt b" data-b="3">${T(fr('√7','√2'))}</div>
+${step(1,'Can we simplify?','No',4)}${step(2,'Multiply top and bottom by √2',fr('√7','√2')+' · '+fr('√2','√2'),5)}${step(3,'Top','√7 · √2 = √14',6)}${step(4,'Bottom','√2 · √2 = 2',7)}${res(fr('√14','2'),8)}`,[
+ {q:fr('√5','√3'),s:[['Multiply top and bottom by √3',fr('√5','√3')+' · '+fr('√3','√3')],['Top','√5 · √3 = √15'],['Bottom','√3 · √3 = 3']],a:fr('√15',3)},
+ {q:fr(4,'√7'),s:[['Multiply top and bottom by √7',fr(4,'√7')+' · '+fr('√7','√7')],['Top','4√7'],['Bottom','√7 · √7 = 7']],a:fr('4√7',7)}])}`,[
+{s:"Lesson 9.5. Dividing radicals."},
+{b:1,s:"Three words to know. The numerator is the top of a fraction. The denominator is the bottom. To rationalize the denominator means to rewrite the fraction with no radical on the bottom."},
+{s:"Your turn. Try problems 1 and 2 to warm up. What happens when you multiply a square root by itself?"},
+{b:2,s:"Here's the big idea. We don't leave a radical on the bottom of a fraction. First, simplify what you can. If there's still a radical on the bottom, multiply the top and the bottom by that radical. Then simplify."},
+{b:3,s:"Example. The square root of 7, over the square root of 2."},
+{b:4,s:"Step 1. Can we simplify? No. 7 and 2 don't divide evenly, and neither one has a perfect square in it."},
+{b:5,s:"Step 2. There's a square root of 2 on the bottom. So multiply the top and the bottom by the square root of 2."},
+{b:6,s:"Step 3. On the top, the square root of 7 times the square root of 2 is the square root of 14."},
+{b:7,s:"Step 4. On the bottom, the square root of 2 times itself is just 2. The radical is gone!"},
+{b:8,s:"The answer is the square root of 14, over 2."},
+{s:"Press Next to see more examples, and then try some on your own."}]);
+
+SID='n95b';
+add('divide2','9.5','Dividing radicals: more examples',`
+<div class="note b" data-b="1"><b>Simplify first.</b> Divide <b>outside by outside</b>, and <b>inside by inside</b>. Keep them separate!</div>
+${watch(`<div class="exs">
+ ${exb('Example A',2,fr('√10','√2'),step(1,'Divide the inside','10 ÷ 2 = 5',3)+res('√5',3))}
+ ${exb('Example B',4,'√['+fr(3,2)+']',step(1,'Split it into two radicals',fr('√3','√2'),5)+step(2,'Multiply top and bottom by √2',fr('√3','√2')+' · '+fr('√2','√2'),6)+res(fr('√6',2),7))}
+ ${exb('Example C',8,fr('6√3','2√5'),step(1,'Divide the outside','6 ÷ 2 = 3, so '+fr('3√3','√5'),9)+step(2,'Multiply top and bottom by √5',fr('3√3','√5')+' · '+fr('√5','√5'),10)+res(fr('3√15',5),11))}
+ ${exb('Example D',12,fr('√3','√12'),step(1,'Divide top and bottom by √3',fr(1,'√4'),13)+step(2,'√4 is a perfect square',fr(1,2),14)+res(fr(1,2),14))}</div>`,[
+ {q:fr('√30','√5'),s:[['Divide the inside','30 ÷ 5 = 6']],a:'√6'},
+ {q:fr('10√2','5√3'),s:[['Divide the outside','10 ÷ 5 = 2, so '+fr('2√2','√3')],['Multiply top and bottom by √3',fr('2√2','√3')+' · '+fr('√3','√3')],['Top and bottom','2√6 and 3']],a:fr('2√6',3)},
+ {q:fr(5,'√20'),s:[['Simplify √20','√4 · √5 = 2√5, so '+fr(5,'2√5')],['Multiply top and bottom by √5',fr('5√5','2 · 5')],['Simplify','5 ÷ 5 = 1']],a:fr('√5',2)}])}
+${chartBtn()}
+${turn([
+ {n:3,q:'√['+fr(32,2)+']',a:pin('rad:4'),hint:'Divide inside first: 32 ÷ 2 = 16. Then √16.'},
+ {n:4,q:fr('√4','√8'),a:pin('rad:√2/2'),hint:'4 goes into 4 and 8, so this is 1/√2. Multiply top and bottom by √2.'},
+ {n:5,q:fr(3,'2√24'),a:pin('rad:√6/8'),hint:'√24 = 2√6, so the bottom is 4√6. Multiply top and bottom by √6: 3√6 over 24. Then reduce.'},
+ {n:6,q:fr('√18','√27'),a:pin('rad:√6/3'),hint:'9 goes into 18 and 27, so this is √2/√3. Multiply top and bottom by √3.'}])}`,[
+{s:"Lesson 9.5, continued. More dividing."},
+{b:1,s:"Always simplify first. Divide outside numbers by outside numbers, and inside numbers by inside numbers. Keep them separate."},
+{b:2,s:"Example A. The square root of 10, over the square root of 2."},
+{b:3,s:"Both are inside numbers, so divide them. 10 divided by 2 is 5. The answer is the square root of 5."},
+{b:4,s:"Example B. The square root of the fraction 3 halves."},
+{b:5,s:"Split it into two radicals. The square root of 3, over the square root of 2."},
+{b:6,s:"There's a radical on the bottom, so multiply the top and the bottom by the square root of 2."},
+{b:7,s:"The answer is the square root of 6, over 2."},
+{b:8,s:"Example C. 6 square root of 3, over 2 square root of 5."},
+{b:9,s:"Divide the outside numbers. 6 divided by 2 is 3. The 3 and the 5 inside don't divide, so leave them."},
+{b:10,s:"Now multiply the top and the bottom by the square root of 5."},
+{b:11,s:"The answer is 3 square root of 15, over 5."},
+{b:12,s:"Example D. The square root of 3, over the square root of 12."},
+{b:13,s:"3 goes into both. 3 divided by 3 is 1. 12 divided by 3 is 4. So we have 1 over the square root of 4."},
+{b:14,s:"The square root of 4 is 2. The answer is 1 half."},
+{s:"Your turn. Try problems 3 through 6. Simplify first!"}]);
+
+SID='quiz1';
+add('quiz1','9.7','Radicals Quiz 1',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Quiz time!</span><span>Radicals Quiz 1</span><span class="by">– Larry the Linear Lemur</span></div></div>
+<div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Radicals Quiz 1.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
+<p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to start lesson 9.8.</p>`,[
+{s:"Larry the Linear Lemur says, it's quiz time! You've reached lesson 9.7, Radicals Quiz 1."},
+{b:1,s:"Stop here, and ask your teacher for the quiz."},
+{b:2,s:"When you're done with the quiz, come back and press Next to start lesson 9.8."}]);
+
+SID='n98a';
+add('radeq','9.8','Solving by squaring both sides',`
+<div class="three b" data-b="1">
+ <div class="cmp lin" style="text-align:center"><div class="cbig">x + 2 = 3</div>Undo + with <b>−</b><div class="cbig"><b>x = 1</b></div></div>
+ <div class="cmp lin" style="text-align:center"><div class="cbig">${fr('x',2)} = 3</div>Undo ÷ with <b>×</b><div class="cbig"><b>x = 6</b></div></div>
+ <div class="cmp exp" style="text-align:center"><div class="cbig">${T('√x = 3')}</div>Undo √ with <b>?</b></div></div>
+${rule('Undo a square root by <u>squaring both sides</u>.','(√x)^2 = x','',2)}
+${watch(`<div class="pt b" data-b="3">${T('√x = 3')}</div>
+${step(1,'Square both sides','(√x)^2 = 3^2',4)}${step(2,'Simplify','x = 9',5)}${step(3,'Check in the original','√9 = 3 ✓ true',6)}${res('x = 9',6)}`)}
+${watch(`<div class="exs">
+ <div class="exbox"><div class="exl">Number outside the √</div><div class="why" style="text-align:left">Undo it <b>first</b>. Get the √ alone.</div><div class="pt b" data-b="7">${T('2√x = 22')}</div>${step(1,'Divide both sides by 2','√x = 11',8)}${step(2,'Square both sides','x = 11^2',9)}${res('x = 121',9)}</div>
+ <div class="exbox"><div class="exl">Number inside the √</div><div class="why" style="text-align:left">Undo it <b>last</b>, after you square.</div><div class="pt b" data-b="10">${T('√[x + 5] = 4')}</div>${step(1,'Square both sides','x + 5 = 16',11)}${step(2,'Subtract 5 from both sides','x = 11',12)}${res('x = 11',12)}</div></div>`,[
+ {q:'√x + 6 = 10',s:[['Get the √ alone (subtract 6)','√x = 4'],['Square both sides','x = 16'],['Check','√16 + 6 = 4 + 6 = 10 ✓']],a:'x = 16'},
+ {q:'√[3x + 1] = 5',s:[['Square both sides','3x + 1 = 25'],['Subtract 1','3x = 24'],['Divide by 3','x = 8'],['Check','√[3 · 8 + 1] = √25 = 5 ✓']],a:'x = 8'}])}
+${turn([
+ {n:1,q:fr('√x',3)+' = 4',a:T('x = {144}'),hint:'Get the √ alone first: multiply both sides by 3, so √x = 12. Then square both sides.'},
+ {n:2,q:'√[2x − 2] + 4 = 20',a:T('x = {129}'),hint:'Subtract 4: √(2x − 2) = 16. Square: 2x − 2 = 256. Then solve for x.'}])}`,[
+{s:"Lesson 9.8. Solving radical equations by squaring both sides."},
+{b:1,s:"To solve an equation, we undo things. We undo adding with subtracting. We undo dividing with multiplying. So how do we undo a square root?"},
+{b:2,s:"We square it! Squaring undoes a square root. And whatever we do to one side, we do to the other."},
+{b:3,s:"Example. The square root of x equals 3."},
+{b:4,s:"Step 1. Square both sides."},
+{b:5,s:"Step 2. Simplify. The square root and the square undo each other, so that leaves x. 3 squared is 9. So x equals 9."},
+{b:6,s:"Step 3. Check it in the original equation. The square root of 9 is 3. That's true, so x equals 9 is good."},
+{b:7,s:"What if there's something outside the square root? Undo that first. Get the square root alone. Look at 2 square root of x equals 22."},
+{b:8,s:"The 2 is outside, so divide both sides by 2. The square root of x equals 11."},
+{b:9,s:"Now square both sides. 11 squared is 121. x equals 121."},
+{b:10,s:"What if there's something inside the square root? Undo that last. Look at the square root of x plus 5, equals 4."},
+{b:11,s:"The square root is already alone, so square both sides. x plus 5 equals 16."},
+{b:12,s:"Now subtract 5 from both sides. x equals 11."},
+{s:"Your turn. Try problems 1 and 2. Get the square root alone first."}]);
+
+SID='n98b';
+add('radeq2','9.8','Extraneous solutions: always check!',`
+${rule('<u>Extraneous solution</u>: an answer that does <u>not</u> work when you check it','','Plug your answer into the <b>original</b> equation. If it\'s false, throw that answer out. If nothing is left, write <b>No Solution</b>.',1)}
+${watch(`<div class="exs">
+ ${exb('Example A',2,'14 + √[x + 3] = 5',step(1,'Subtract 14','√[x + 3] = −9',3)+step(2,'Square both sides','x + 3 = 81',4)+step(3,'Subtract 3','x = 78',5)+step(4,'Check: 14 + √[78 + 3] = 5?','14 + 9 = 23 ✗ false',6)+res('No Solution',7))}
+ ${exb('Example B',9,'√[2x + 1] = √[5x − 11]',step(1,'Square both sides','2x + 1 = 5x − 11',10)+step(2,'Subtract 2x','1 = 3x − 11',11)+step(3,'Add 11, then divide by 3','12 = 3x → x = 4',12)+step(4,'Check: √[2(4) + 1] = √[5(4) − 11]?','√9 = √9 ✓ true',13)+res('x = 4',13))}</div>
+<div class="warn b" data-b="8"><b>Shortcut:</b> ${T('√ is never negative. If you ever get √ = a negative number, stop. It\'s <b>No Solution</b>.')}</div>`,[
+ {q:'√[4x] = √[x + 9]',s:[['Square both sides','4x = x + 9'],['Subtract x','3x = 9'],['Divide by 3','x = 3'],['Check','√12 = √12 ✓']],a:'x = 3'},
+ {q:'√x + 10 = 7',s:[['Subtract 10','√x = −3'],['Is that possible?','No, √ is never negative']],a:'No Solution'}])}
+${turn([
+ {n:3,q:'√x + 7 = 2',a:chs(['x = 25','x = −5','No Solution'],'No Solution'),hint:'Subtract 7: √x = −5. Can a square root be negative?'},
+ {n:4,q:'√[3x − 2] = √[x + 6]',a:T('x = {4}'),hint:'Square both sides: 3x − 2 = x + 6. Subtract x, add 2, then divide by 2. Check it!'}])}`,[
+{s:"Lesson 9.8, continued. Extraneous solutions."},
+{b:1,s:"Sometimes you do every step right, and the answer still doesn't work. That's called an extraneous solution. So always plug your answer back into the original equation. If it's false, throw it out. If nothing is left, write no solution."},
+{b:2,s:"Example A. 14 plus the square root of x plus 3, equals 5."},
+{b:3,s:"Get the square root alone. Subtract 14 from both sides. The square root of x plus 3 equals negative 9."},
+{b:4,s:"Square both sides. Negative 9 squared is 81. So x plus 3 equals 81."},
+{b:5,s:"Subtract 3. x equals 78."},
+{b:6,s:"Now check. 78 plus 3 is 81, and the square root of 81 is 9. 14 plus 9 is 23, not 5. That's false."},
+{b:7,s:"So 78 is an extraneous solution. This equation has no solution."},
+{b:8,s:"Here's a shortcut. A square root is never negative. So as soon as you see a square root equal to a negative number, you know there's no solution."},
+{b:9,s:"Example B. The square root of 2 x plus 1, equals the square root of 5 x minus 11."},
+{b:10,s:"There's a square root on both sides. Square both sides, and they're both gone. 2 x plus 1 equals 5 x minus 11."},
+{b:11,s:"Subtract 2 x from both sides. 1 equals 3 x minus 11."},
+{b:12,s:"Add 11 to get 12 equals 3 x. Divide by 3, and x equals 4."},
+{b:13,s:"Check it. Both sides are the square root of 9. That's true, so x equals 4."},
+{s:"Your turn. Try problems 3 and 4. Remember to check."}]);
+
+SID='n99a';
+add('roots','9.9','Solving by taking square roots',`
+<div class="two b" data-b="1"><div class="cmp lin"><div class="ch1">Last lesson</div><div class="cbig">${T('√x = 3')}</div>Undo √ by <b>squaring</b><div class="cbig">x = 9</div></div>
+<div class="cmp exp"><div class="ch1">This lesson</div><div class="cbig">${T('x^2 = 16')}</div>Undo ${T('x^2')} with a <b>square root</b><div class="cbig">x = 4 or x = −4</div></div></div>
+${rule('Taking a square root to solve? Put <u>±</u> in front.','x^2 = 25 → x = ±5','Because 5 · 5 = 25 <b>and</b> (−5) · (−5) = 25. There are usually <b>two</b> answers.',2)}
+<div class="order b" data-b="3"><div><span class="on">1</span>${T('Get the squared part alone')}</div><div><span class="on">2</span>Take the square root of both sides. Write <b>±</b></div><div><span class="on">3</span>Simplify the radical</div><div><span class="on">4</span>Keep solving if you need to</div></div>
+${watch(`<div class="exs">
+ ${exb('Example A',4,'n^2 = 49',step(1,'Square root of both sides','n = ±√49',5)+res('n = ±7',6))}
+ ${exb('Example B',7,'n^2 = −9',step(1,'Square root of both sides','n = ±√[−9]',8)+step(2,'Negative inside the √','Stop!',9)+res('No Real Solution',9))}
+ ${exb('Example C',10,'(x − 4)^2 = 25',step(1,'Square root of both sides','x − 4 = ±5',11)+step(2,'Add 4','x = 4 ± 5',12)+step(3,'Split into two answers','4 + 5 = 9<br>4 − 5 = −1',13)+res('x = 9, −1',14))}</div>`,[
+ {q:'x^2 + 3 = 52',s:[['Subtract 3','x^2 = 49'],['Square root of both sides','x = ±√49']],a:'x = ±7'},
+ {q:'3x^2 = 54',s:[['Divide by 3','x^2 = 18'],['Square root of both sides','x = ±√18'],['Simplify','√18 = √9 · √2 = 3√2']],a:'x = ±3√2'},
+ {q:'(x + 2)^2 = 81',s:[['Square root of both sides','x + 2 = ±9'],['Subtract 2','x = −2 ± 9'],['Split','−2 + 9 = 7 and −2 − 9 = −11']],a:'x = 7, −11'}])}
+${turn([
+ {n:1,q:'2k^2 + 6 = 206',a:'k = &nbsp;'+pin('rad:±10',4.4),hint:'Subtract 6: 2k² = 200. Divide by 2: k² = 100. Take the square root, and don\'t forget ±.'},
+ {n:2,q:'x^2 − 12 = 8',a:'x = &nbsp;'+pin('rad:±2√5',4.4),hint:'Add 12: x² = 20. So x = ±√20. Now simplify √20.'},
+ {n:3,q:'5x^2 + 2 = 27',a:'x = &nbsp;'+pin('rad:±√5',4.4),hint:'Subtract 2: 5x² = 25. Divide by 5: x² = 5. √5 can\'t be simplified.'}])}`,[
+{s:"Lesson 9.9. Solving quadratics by taking square roots."},
+{b:1,s:"Last lesson, we undid a square root by squaring. This time the variable is already squared. So we undo the square with a square root."},
+{b:2,s:"Here's the important part. When you take a square root to solve an equation, put plus or minus in front. 5 times 5 is 25, but negative 5 times negative 5 is also 25. So there are usually two answers."},
+{b:3,s:"The steps. 1, get the squared part alone. 2, take the square root of both sides, and write plus or minus. 3, simplify the radical. 4, keep solving if you need to."},
+{b:4,s:"Example A. n squared equals 49."},
+{b:5,s:"The square is already alone. Take the square root of both sides. n equals plus or minus the square root of 49."},
+{b:6,s:"The square root of 49 is 7. So n equals plus or minus 7. That's two answers, 7 and negative 7."},
+{b:7,s:"Example B. n squared equals negative 9."},
+{b:8,s:"Take the square root of both sides. n equals plus or minus the square root of negative 9."},
+{b:9,s:"Stop. There's a negative inside the square root. No number times itself is negative. So there's no real solution."},
+{b:10,s:"Example C. x minus 4, squared, equals 25."},
+{b:11,s:"The squared part is alone, so take the square root of both sides. x minus 4 equals plus or minus 5."},
+{b:12,s:"Add 4 to both sides. x equals 4 plus or minus 5."},
+{b:13,s:"Now split it into two. 4 plus 5 is 9. 4 minus 5 is negative 1."},
+{b:14,s:"The answers are 9 and negative 1."},
+{s:"Your turn. Try problems 1, 2, and 3. Use the plus or minus button in your answers."}]);
+
+SID='n99b';
+add('pythag','9.9','Pythagorean theorem',`
+<div class="rectrow b" data-b="1"><div>${tri({base:'a',side:'b',hyp:'c',corner:'right',name:'Right triangle with short sides a and b and longest side c'})}</div>
+<div style="flex:1 1 260px"><div class="rule" style="margin-top:0"><div class="rf" style="margin:0">${T('a^2 + b^2 = c^2')}</div></div>
+<ul style="margin:6px 0;padding-left:20px"><li><b>c</b> is the <b>longest</b> side, across from the right angle</li><li><b>a</b> and <b>b</b> are the other two sides</li></ul></div></div>
+<div class="note b" data-b="2">Use it to find a <b>missing side</b> of a right triangle, or the <b>distance</b> from the origin to a point.</div>
+${watch(`<div class="exs">
+ <div class="exbox"><div class="exl">Find the longest side</div><div class="b" data-b="3">${tri({base:'8',side:'6',hyp:'x'})}</div>${step(1,'Plug in. x is c','6^2 + 8^2 = x^2',4)}${step(2,'Square and add','100 = x^2',5)}${step(3,'Square root','x = √100',6)}${res('x = 10 units',6)}</div>
+ <div class="exbox"><div class="exl">Find a short side</div><div class="b" data-b="8">${tri({base:'8',side:'y',hyp:'12',corner:'right'})}</div>${step(1,'Plug in. 12 is c','8^2 + y^2 = 12^2',9)}${step(2,'Square','64 + y^2 = 144',10)}${step(3,'Subtract 64','y^2 = 80',11)}${step(4,'Square root, simplify','√16 · √5 = 4√5',12)}${res('y = 4√5 units',12)}</div></div>
+<div class="warn b" data-b="7"><b>No ± here.</b> A side length can't be negative, so use only the positive answer.</div>`,[
+ {q:'Short sides 9 and 12. Find the longest side.',s:[['Plug in','9^2 + 12^2 = c^2'],['Square and add','81 + 144 = 225'],['Square root','c = √225']],a:'c = 15'},
+ {q:'How far is the point (3, 4) from the origin?',s:[['Go 3 across and 4 up. That makes a right triangle','a = 3, b = 4'],['Plug in','3^2 + 4^2 = c^2'],['Square and add','9 + 16 = 25'],['Square root','c = √25']],a:'5 units'}])}
+${turn([
+ {n:4,wide:false,q:'Find x.<br>'+tri({base:'5 cm',side:'12 cm',hyp:'x cm',w:120,h:140}).replace('viewBox="0 0 204 182" ','viewBox="-34 0 238 182" ').replace('width="204"','width="238"'),a:T('x = {13} cm'),hint:'x is the longest side: 12² + 5² = x². So 144 + 25 = 169. Then take the square root.'},
+ {n:5,q:'Find x.<br>'+tri({base:'x cm',side:'4 cm',hyp:'8 cm',corner:'right'}),a:'x = &nbsp;'+pin('rad:4√3')+' cm',hint:'8 is the longest side: x² + 4² = 8². So x² = 64 − 16 = 48. Then simplify √48.'}])}`,[
+{s:"Lesson 9.9, continued. The Pythagorean theorem."},
+{b:1,s:"In a right triangle, a squared plus b squared equals c squared. c is the longest side. It's always across from the right angle. a and b are the other two sides."},
+{b:2,s:"We use it to find a missing side of a right triangle, or to find the distance from the origin to a point."},
+{b:3,s:"First example. The short sides are 6 and 8. We want the longest side, x."},
+{b:4,s:"Plug in. 6 squared plus 8 squared equals x squared."},
+{b:5,s:"36 plus 64 is 100. So x squared equals 100."},
+{b:6,s:"Take the square root. x equals 10 units."},
+{b:7,s:"Notice, we don't write plus or minus here. A side of a triangle can't be negative."},
+{b:8,s:"Second example. This time 12 is the longest side, and we're missing a short side, y."},
+{b:9,s:"12 is across from the right angle, so it's c. 8 squared plus y squared equals 12 squared."},
+{b:10,s:"Square the numbers. 64 plus y squared equals 144."},
+{b:11,s:"Subtract 64 from both sides. y squared equals 80."},
+{b:12,s:"Take the square root and simplify. 80 is 16 times 5, so y equals 4 square root of 5 units."},
+{s:"Your turn. Try problems 4 and 5. First, decide which side is the longest."}]);
+
+SID='n910a';
+add('qform','9.10','The quadratic formula',`
+<div class="rule b" data-b="1"><div class="rbig">${T('For ax^2 + bx + c = 0:')}</div><div class="rf" style="font-size:28px">x = ${T(QF)}</div><div class="why">It works <b>every time</b>, but it takes a while. Use it when factoring and square roots don't work.</div></div>
+<div class="note b" data-b="2"><b>a</b>, <b>b</b>, and <b>c</b> are the numbers in the equation, <b>with their signs</b>. No number in front of the x or ${T('x^2')}? It's <b>1</b>.</div>
+${watch(`<div class="pt b" data-b="3">${T('x^2 + 5x + 4 = 0')}</div>
+${step(1,'Find a, b, and c','a = 1, &nbsp;b = 5, &nbsp;c = 4',4)}${step(2,'Plug into the formula','x = '+fr('−(5) ± √[5^2 − 4(1)(4)]','2(1)'),5)}${step(3,'Exponents and multiplying','x = '+fr('−5 ± √[25 − 16]',2),6)}${step(4,'Subtract inside the radical','x = '+fr('−5 ± √9',2),7)}${step(5,'Simplify the radical','x = '+fr('−5 ± 3',2),8)}${step(6,'Radical is gone, so split into two','x = '+fr('−5 + 3',2)+' &nbsp;and&nbsp; x = '+fr('−5 − 3',2),9)}${step(7,'Simplify each one','x = '+fr('−2',2)+' = −1 &nbsp;and&nbsp; x = '+fr('−8',2)+' = −4',10)}${res('x = −1, −4',11)}`,[
+ {q:'x^2 − 3x − 10 = 0',s:[['Find a, b, c','a = 1, b = −3, c = −10'],['Plug in','x = '+fr('−(−3) ± √[(−3)^2 − 4(1)(−10)]','2(1)')],['Simplify','x = '+fr('3 ± √[9 + 40]',2)+' = '+fr('3 ± √49',2)],['Radical is gone, so split',fr('3 + 7',2)+' = 5 and '+fr('3 − 7',2)+' = −2']],a:'x = 5, −2'}])}
+${turn([
+ {n:1,q:'x^2 − 6x + 8 = 0',a:lns(lab('a =',T('{1}')),lab('b =',T('{-6}')),lab('c =',T('{8}'))),hint:'Keep the signs: b is −6. And x² means 1x².'}, 
+ {n:2,q:'3x^2 + x − 5 = 0',a:lns(lab('a =',T('{3}')),lab('b =',T('{1}')),lab('c =',T('{-5}'))),hint:'x means 1x, so b is 1. And c is −5, with its sign.'}],'Your Turn: find a, b, and c')}`,[
+{s:"Lesson 9.10. The quadratic formula."},
+{b:1,s:"When an equation looks like a x squared, plus b x, plus c, equals zero, we can use the quadratic formula. x equals negative b, plus or minus the square root of b squared minus 4 a c, all over 2 a. It works every time, but it's long. So we use it when our other methods don't work."},
+{b:2,s:"a, b, and c are the numbers in the equation. Keep their signs. If there's no number in front, it's a 1."},
+{b:3,s:"Example. x squared, plus 5 x, plus 4, equals zero."},
+{b:4,s:"Step 1. Find a, b, and c. a is 1, b is 5, and c is 4."},
+{b:5,s:"Step 2. Plug them into the formula. Use parentheses around each number, so you don't lose a sign."},
+{b:6,s:"Step 3. Do the exponents and the multiplying. 5 squared is 25. 4 times 1 times 4 is 16. On the bottom, 2 times 1 is 2."},
+{b:7,s:"Step 4. Subtract inside the radical. 25 minus 16 is 9."},
+{b:8,s:"Step 5. The square root of 9 is 3."},
+{b:9,s:"Step 6. The radical is gone, so split it into two. One with a plus, and one with a minus."},
+{b:10,s:"Step 7. Negative 5 plus 3 is negative 2, divided by 2 is negative 1. Negative 5 minus 3 is negative 8, divided by 2 is negative 4."},
+{b:11,s:"The answers are negative 1, and negative 4."},
+{s:"Your turn. Try problems 1 and 2. Just find a, b, and c for each equation. Don't solve these two."}]);
+
+SID='n910b';
+add('qform2','9.10','Using the quadratic formula',`
+<div class="three b" data-b="1"><div class="cmp lin" style="text-align:center"><div class="ch1">${T('√ comes out even')}</div>Split into <b>two answers</b></div><div class="cmp exp" style="text-align:center"><div class="ch1">${T('√ stays')}</div>Leave it with <b>±</b>.<br>Simplify if you can</div><div class="cmp dec" style="text-align:center"><div class="ch1">${T('Negative inside √')}</div><b>No Real Solution</b></div></div>
+${watch(`<div class="exs">
+ ${exb('Example A',2,'x^2 + 5x + 3 = 0',step(1,'Find a, b, c','a = 1, b = 5, c = 3',3)+step(2,'Plug in',fr('−5 ± √[5^2 − 4(1)(3)]','2(1)'),4)+step(3,'Simplify',fr('−5 ± √[25 − 12]',2),5)+res('x = '+fr('−5 ± √13',2),6))}
+ ${exb('Example B',7,'2x^2 − x + 4 = 0',step(1,'Find a, b, c','a = 2, b = −1, c = 4',8)+step(2,'Plug in',fr('−(−1) ± √[(−1)^2 − 4(2)(4)]','2(2)'),9)+step(3,'Simplify',fr('1 ± √[1 − 32]',4)+' = '+fr('1 ± √[−31]',4),10)+res('No Real Solution',11))}</div>
+<div class="note b" data-b="12"><b>All the outside numbers share a factor?</b> Divide it out of <b>every</b> term: ${T(fr('6 ± 2√5',2)+' = 3 ± √5')}</div>`,[
+ {q:'x^2 − 6x + 4 = 0',s:[['Find a, b, c','a = 1, b = −6, c = 4'],['Plug in',fr('−(−6) ± √[(−6)^2 − 4(1)(4)]','2(1)')],['Simplify',fr('6 ± √[36 − 16]',2)+' = '+fr('6 ± √20',2)],['Simplify √20',fr('6 ± 2√5',2)],['Divide every term by 2','3 ± √5']],a:'x = 3 ± √5'}])}
+${turn([
+ {n:3,wide:true,q:'2x^2 − x − 21 = 0',a:lns(lab('a =',T('{2}')),lab('b =',T('{-1}')),lab('c =',T('{-21}')),lab('x =',pin('rad:7/2,-3'))),hint:'(1 ± √(1 + 168)) / 4 = (1 ± 13) / 4. The radical is gone, so split: 14/4 and −12/4. Reduce each one.'},
+ {n:4,wide:true,q:'x^2 − 4x − 9 = 0',a:lns(lab('a =',T('{1}')),lab('b =',T('{-4}')),lab('c =',T('{-9}')),lab('x =',pin('rad:2±√13'))),hint:'(4 ± √(16 + 36)) / 2 = (4 ± √52) / 2. √52 = 2√13. Then divide every term by 2.'}])}`,[
+{s:"Lesson 9.10, continued. Using the quadratic formula."},
+{b:1,s:"Three things can happen. If the square root comes out even, split it into two answers. If the radical stays, leave the plus or minus, and simplify if you can. If there's a negative inside the square root, there's no real solution."},
+{b:2,s:"Example A. x squared, plus 5 x, plus 3, equals zero."},
+{b:3,s:"a is 1, b is 5, and c is 3."},
+{b:4,s:"Plug them into the formula."},
+{b:5,s:"5 squared is 25. 4 times 1 times 3 is 12."},
+{b:6,s:"25 minus 12 is 13. The square root of 13 can't be simplified, so we're done. x equals negative 5, plus or minus the square root of 13, all over 2."},
+{b:7,s:"Example B. 2 x squared, minus x, plus 4, equals zero."},
+{b:8,s:"a is 2, b is negative 1, and c is 4."},
+{b:9,s:"Plug them in. Be careful. The opposite of negative 1 is positive 1."},
+{b:10,s:"Negative 1 squared is 1. 4 times 2 times 4 is 32. 1 minus 32 is negative 31."},
+{b:11,s:"There's a negative inside the square root, so there's no real solution."},
+{b:12,s:"One more tip. If all the outside numbers share a factor, divide it out of every term. 6 plus or minus 2 square root of 5, all over 2, becomes 3 plus or minus square root of 5."},
+{s:"Your turn. Try problems 3 and 4. Go one step at a time."}]);
+
+SID='sum';
+add('summary','★','Unit 9 summary',`
+<div class="box watch b" data-b="1"><div class="tag">Working with radicals</div>
+ <table class="sum">
+  <tr><td><b>Simplify</b></td><td>Pull out the biggest <b>perfect square</b></td><td>${T('√48 = √16 · √3 = 4√3')}</td></tr>
+  <tr><td><b>Multiply</b></td><td><b>Outside × outside</b>, inside × inside</td><td>${T('2√2 · 3√5 = 6√10')}</td></tr>
+  <tr><td><b>Add / subtract</b></td><td>Simplify, then combine <b>like radicals</b></td><td>${T('2√5 + 5√5 = 7√5')}</td></tr>
+  <tr><td><b>Divide</b></td><td><b>No radical on the bottom</b></td><td>${T(fr('√7','√2')+' · '+fr('√2','√2')+' = '+fr('√14',2))}</td></tr>
+ </table></div>
+<div class="two">
+ <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">Radical equations</div><p>Get the √ alone → <b>square both sides</b> → solve → <b>check</b><br>Doesn't check? <b>No Solution</b></p></div>
+ <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Taking square roots</div><p>Get the square alone → square root both sides with <b>±</b><br>${T('x^2 = 49 → x = ±7')}<br>Negative inside √? <b>No Real Solution</b></p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Pythagorean theorem</div><p>${T('a^2 + b^2 = c^2')}<br><b>c</b> is the longest side, across from the right angle</p></div>
+ <div class="cmp exp b" data-b="5" style="text-align:left"><div class="ch1">Quadratic formula</div><p>x = ${T(QF)}<br>Works every time. Use it when the other ways don't.</p></div>
+</div>`,[
+{s:"Here's a quick summary of Unit 9."},
+{b:1,s:"Working with radicals. To simplify, pull out the biggest perfect square. To multiply, go outside times outside and inside times inside. To add or subtract, combine like radicals. And when you divide, don't leave a radical on the bottom."},
+{b:2,s:"To solve a radical equation, get the square root alone, square both sides, and check your answer."},
+{b:3,s:"To solve by taking square roots, get the squared part alone, then take the square root of both sides. Don't forget plus or minus."},
+{b:4,s:"For a right triangle, use a squared plus b squared equals c squared. c is the longest side."},
+{b:5,s:"And the quadratic formula works every time. Use it when the other ways don't work."},
+{s:"That's Unit 9. Press Next to go on to the quiz."}]);
+
+SID='quiz2';
+add('quiz2','9.12','Radicals Quiz 2',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Quiz time!</span><span>Radicals Quiz 2</span><span class="by">– Larry the Linear Lemur</span></div></div>
+<div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Radicals Quiz 2.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
+<p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to finish and send your score.</p>`,[
+{s:"Larry the Linear Lemur says, it's quiz time! You've reached lesson 9.12, Radicals Quiz 2."},
+{b:1,s:"Stop here, and ask your teacher for the quiz."},
+{b:2,s:"When you're done with the quiz, come back and press Next to finish and send your score."}]);
+
+SID='done';
+add('finish','✓','Finish & send your score',`
+<p style="font-size:18px;margin-top:0">Nice work! Type your name, then copy your summary and send it to your teacher (email or Google Classroom).</p>
+<label style="display:block;font-weight:600;margin-bottom:4px" for="nm">Your name</label>
+<input id="nm" class="name" autocomplete="name">
+<table class="sum" id="sumT"></table>
+<div class="ctl"><button type="button" class="btn pri" id="copyB">Copy my summary</button><span class="fb" id="copyM" role="status"></span></div>
+<textarea class="copy" id="copyT" readonly aria-label="Summary text"></textarea>
+<p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
+{s:"You made it to the end of Unit 9. Type your name, then press Copy my summary, and send it to your teacher."}]);
+
+/* ---------- end of each lesson: go to the practice packet ---------- */
+const SECTION={"simplify":"9.1","multiply":"9.2","addsub2":"9.3","review":"9.4","divide2":"9.5","radeq2":"9.8","pythag":"9.9","qform2":"9.10"}; // last page of each lesson
+const sectSay=s=>`That's the end of lesson ${SECTION[s.id]}. Now, stop the video, go to your practice packet, and practice what you have learned. When you're finished, come back and press Keep going.`;
+
+/* ---------- state ---------- */
+const KEY='u9-radicals-notes-v1';
+let st={p:{},v:{},seen:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.p)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- checking ---------- */
+/* ---------- radical checking ---------- */
+const rclean=s=>String(s).toLowerCase().replace(/[−–—]/g,'-').replace(/[×·•∙]/g,'*').replace(/\\?sqrt|√/g,'√').replace(/\+\s*\/?\s*-/g,'±').replace(/\b(and|or)\b/g,',').replace(/\s+/g,'').replace(/[xkny]=/g,'');
+// value of one expression; sg is what ± means (1 or -1)
+function rval(s,sg){let i=0;
+  const expr=()=>{let v=term();for(;;){const c=s[i];if(c==='+'){i++;v+=term()}else if(c==='-'){i++;v-=term()}else if(c==='±'){i++;v+=sg*term()}else return v}};
+  const term=()=>{let v=fac();for(;;){const c=s[i];if(c==='*'){i++;v*=fac()}else if(c==='/'){i++;v/=fac()}else if(c&&/[\d.(√]/.test(c))v*=fac();else return v}};
+  const fac=()=>{const c=s[i];if(c==='-'){i++;return -fac()}if(c==='+'){i++;return fac()}if(c==='±'){i++;return sg*fac()}
+    if(c==='√'){i++;const v=fac();if(!(v>=0))throw 0;return Math.sqrt(v)}
+    if(c==='('){i++;const v=expr();if(s[i]!==')')throw 0;i++;return v}
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(!m)throw 0;i+=m[0].length;return +m[0]};
+  if(!s)throw 0;const v=expr();if(i<s.length||!isFinite(v))throw 0;return v}
+const cnt=(s,re)=>(s.match(re)||[]).length;
+function chkRad(g,e){const G=rclean(g),E=rclean(e),near=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+  const vals=t=>{const r=[];for(const p of t.split(',').filter(Boolean))for(const sg of p.includes('±')?[1,-1]:[1]){const v=rval(p,sg);if(!r.some(x=>near(x,v)))r.push(v)}if(!r.length)throw 0;return r};
+  let gv;try{gv=vals(G)}catch(x){return "I couldn't read that. Use the √ button, like 4√3."}
+  const ev=vals(E),hit=gv.filter(v=>ev.some(w=>near(v,w))).length;
+  if(hit<gv.length)return false;
+  if(gv.length<ev.length)return E.includes('±')?'So close! There are two answers. Put ± in front of the radical part.':'So far so good, but there are two answers. Separate them with a comma.';
+  if(/\./.test(G))return 'Leave your answer as a radical or a fraction, not a decimal.';
+  if(G.includes('±')&&!E.includes('±'))return 'That works, but the radical is gone. Split it into two answers with a comma between them.';
+  const eg=E.split(',')[0];
+  for(const p of G.split(',').filter(Boolean)){
+    if(/\/√|\/\([^)]*√/.test(p))return "That's equal, but there's still a radical on the bottom.";
+    for(const m of p.matchAll(/√(\(?)(\d+)?/g)){const n=+m[2];if(!m[2]||n<2||/^[+\-*/±√(]/.test(p.slice(m.index+m[0].length))&&m[1])return "That's equal, but simplify the radical more.";
+      for(let k=2;k*k<=n;k++)if(n%(k*k)===0)return `That's equal, but √${n} can be simplified. Look for a perfect square in ${n}.`}
+    if(p.includes('*')||cnt(p,/√/g)>cnt(eg,/√/g))return "That's equal, but you're not done. Finish combining.";
+    const den=t=>(t.match(/\/\(?(\d+)/g)||[]).map(x=>+x.replace(/\D/g,''));
+    if(E.includes(',')?den(p).some(d=>!den(E).includes(d)):den(p).join()!==den(E).join())return "That's equal, but reduce the fraction.";
+    if(cnt(p.replace(/^[-±+]/,''),/[-+±]/g)>cnt(eg.replace(/^[-±+]/,''),/[-+±]/g))return "That's equal, but you're not done. Finish combining."}
+  return true}
+/* ---------- polynomial checking (no eval) ---------- */
+const SUPS={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9},VUL={'½':'(1/2)','⅓':'(1/3)','⅔':'(2/3)','¼':'(1/4)','¾':'(3/4)'};
+const clean=s=>String(s).replace(/[−–—]/g,'-').replace(/[×·•∙]/g,'*').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUPS[c]).join('')).replace(/[½⅓⅔¼¾]/g,c=>VUL[c]).replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').toLowerCase();
+const pAdd=(a,b,s=1)=>{const r={...a};for(const k in b)r[k]=(r[k]||0)+s*b[k];return r};
+const mono=k=>{const m={};(k.match(/[a-z]\d+/g)||[]).forEach(t=>m[t[0]]=(m[t[0]]||0)+ +t.slice(1));return m};
+const keyOf=m=>Object.keys(m).sort().filter(v=>m[v]).map(v=>v+m[v]).join('');
+function pMul(a,b){const r={};for(const i in a)for(const j in b){const m=mono(i),n=mono(j);for(const v in n)m[v]=(m[v]||0)+n[v];const k=keyOf(m);r[k]=(r[k]||0)+a[i]*b[j]}return r}
+const live=p=>Object.keys(p).filter(k=>Math.abs(p[k])>1e-12);
+function pEq(a,b){const ks=new Set([...Object.keys(a),...Object.keys(b)]);for(const k of ks){const x=a[k]||0,y=b[k]||0;if(Math.abs(x-y)>1e-9*Math.max(1,Math.abs(y)))return false}return true}
+function pParse(str){const s=clean(str);let i=0;
+  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++];v=pAdd(v,term(),o==='+'?1:-1)}return v}
+  function term(){let v=fac();for(;;){const c=s[i];
+    if(c==='*'){i++;v=pMul(v,fac())}
+    else if(c==='/'){i++;const d=fac(),ks=live(d);if(ks.length!==1||ks[0]!=='')throw 0;const r={};for(const k in v)r[k]=v[k]/d[''];v=r}
+    else if(c&&/[a-z0-9.(]/.test(c))v=pMul(v,fac());else return v}}
+  function fac(){if(s[i]==='-'){i++;const v=fac(),r={};for(const k in v)r[k]=-v[k];return r}if(s[i]==='+'){i++;return fac()}
+    let b=base();if(s[i]==='^'){i++;const m=s.slice(i).match(/^\d+/);if(!m||+m[0]>20)throw 0;i+=m[0].length;let r={'':1};for(let k=0;k<+m[0];k++)r=pMul(r,b);b=r}return b}
+  function base(){const c=s[i];if(c==='('){i++;const v=expr();if(s[i]!==')')throw 0;i++;return v}
+    if(c&&/[a-z]/.test(c)){i++;return {[c+'1']:1}}
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(m){i+=m[0].length;return {'':+m[0]}}throw 0}
+  if(!s)throw 0;const v=expr();if(i<s.length)throw 0;return v}
+const READ="I couldn't read that. Type exponents with ^, like x^2 - 3x + 5.";
+function chkStd(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const s=clean(g);
+  if(/[(\[]/.test(g))return "That's equal, but multiply it all the way out (no parentheses).";
+  const terms=s.split(/(?<=[^\^*/])(?=[+-])/).filter(Boolean),seen=new Set(),degs=[];
+  for(const t of terms){const ks=live(pParse(t));if(!ks.length)continue;if(ks.length>1||seen.has(ks[0]))return 'Combine like terms.';seen.add(ks[0]);degs.push(Object.values(mono(ks[0])).reduce((a,b)=>a+b,0))}
+  for(let j=1;j<degs.length;j++)if(degs[j]>degs[j-1])return 'Right terms! Now put them in standard form: biggest exponent first.';
+  return true}
+function facParts(s){let depth=0,loose='',cur='';const gs=[];
+  for(let j=0;j<s.length;j++){const c=s[j];
+    if(c==='('){if(depth++===0){cur='';continue}}
+    else if(c===')'){if(--depth===0){const p=pParse(cur);let n=1;const m=s.slice(j+1).match(/^\^(\d+)/);if(m){n=+m[1];j+=m[0].length}for(let k=0;k<n;k++)gs.push(p);continue}}
+    if(depth>0)cur+=c;else loose+=c}
+  if(/[+-]/.test(loose.replace(/^[-+]/,'')))return null;
+  let m=loose.replace(/\*/g,'');if(m===''||m==='+')m='1';if(m==='-')m='-1';
+  let M=pParse(m);const G=[];for(const g of gs){if(live(g).length<=1)M=pMul(M,g);else G.push(g)}return {M,G}}
+function chkFac(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const f=facParts(clean(g)),t=facParts(clean(e));
+  if(!f||!f.G.length&&t.G.length)return 'That multiplies out right, but it isn\'t factored. It should be things multiplied together, like 2x(x + 3).';
+  const left=[...t.G];let ok=pEq(f.M,t.M)&&f.G.length===t.G.length;
+  if(ok)for(const g of f.G){const k=left.findIndex(h=>pEq(g,h));if(k<0){ok=false;break}left.splice(k,1)}
+  if(ok)return true;
+  if(f.G.length<t.G.length)return 'That multiplies out right, but you can factor it more.';
+  return 'That multiplies out right, but check your GCF: take out the biggest factor every term shares.'}
+function chkSet(g,e){const vals=t=>clean(String(t).replace(/\b(and|or)\b/gi,',').replace(/(\d)\s+(?=[-+−]?\d)/g,'$1,')).replace(/[a-z]+=/g,'').split(/[,;]/).filter(Boolean).map(x=>{const p=pParse(x);if(live(p).some(k=>k!==''))throw 0;return p['']||0});
+  let G;try{G=vals(g)}catch(x){return 'Type just the numbers with commas, like 3, -2. Fractions use /, like -7/2.'}
+  const E=vals(e),near=(a,b)=>Math.abs(a-b)<1e-9,uniq=a=>a.filter((x,i)=>a.findIndex(y=>near(x,y))===i),gu=uniq(G),eu=uniq(E);
+  const hit=gu.filter(x=>eu.some(y=>near(x,y))).length;
+  if(hit===eu.length&&gu.length===eu.length)return true;
+  if(hit===gu.length&&gu.length<eu.length)return `So far so good! There should be ${eu.length} answers (one for each factor).`;
+  return false}
+const norm=v=>String(v).replace(/[−–—]/g,'-').replace(/[\s,$]/g,'').toLowerCase();
+const isNum=v=>/^-?\d*\.?\d+$/.test(v);
+function right(el){el._why='';const g=el.value.trim();if(!g)return false;const a=el.dataset.a,m=a.match(/^(std|fac|set|rad):(.*)$/);
+  if(m){let r;try{r={std:chkStd,fac:chkFac,set:chkSet,rad:chkRad}[m[1]](g,m[2])}catch(x){r=false}
+    if(r===false&&!/set|rad/.test(m[1])&&/[a-z]\d/i.test(g))r='Type exponents with ^ : x^2, not x2.';if(typeof r==='string'){el._why=r;return false}return !!r}
+  return a.split('|').some(x=>{const G=norm(g),A=norm(x);if(G===A||(isNum(G)&&isNum(A)&&Math.abs(+G-+A)<1e-9))return true;
+    try{const p=pParse(g),q=pParse(x);return live(p).every(k=>k==='')&&live(q).every(k=>k==='')&&pEq(p,q)}catch(e){return false}})}
+const pvUpd=i=>{const v=(i.closest('.pw')||i.parentElement).querySelector('.pv');if(v)v.innerHTML=i.value.trim()?esc(i.value).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/\*/g,'·').replace(/-/g,'−').replace(/√\((\d+)\)|√(\d+)/g,(m,a,b)=>RT(a??b)):''};
+function solved(pr,how){const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  if(!p.done){p.done=how;p.first=p.t===0&&how==='ok'}
+  pr.classList.add('ok');pr.querySelector('.show').hidden=true;
+  pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));save();score()}
+function check(pr){
+  const ins=[...pr.querySelectorAll('.in')],groups=[...pr.querySelectorAll('.chs')];
+  const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  let all=true,blank=false;
+  ins.forEach(i=>{const r=right(i);if(!i.value.trim())blank=true;i.classList.toggle('good',r);i.classList.toggle('wrong',!r&&!!i.value.trim());if(!r)all=false});
+  groups.forEach(g=>{const s=g.querySelector('.ch.sel');if(!s){all=false;blank=true;return}const r=s.dataset.v===g.dataset.ok;s.classList.toggle('good',r);s.classList.toggle('wrong',!r);if(!r)all=false});
+  const fb=pr.querySelector('.fb');
+  if(all){fb.className='fb good';fb.textContent=p.done==='shown'?'✓ That matches.':['✓ Correct!','✓ Nice work!','✓ You got it!'][Math.floor(Math.random()*3)];solved(pr,'ok');return}
+  if(blank&&!ins.some(i=>i.value.trim())&&!groups.some(g=>g.querySelector('.sel'))){fb.className='fb bad';fb.textContent='Fill in your answer first.';return}
+  p.t++;save();
+  const why=ins.map(i=>i._why).filter(Boolean)[0];fb.className='fb bad';fb.textContent=why&&!blank?why+' Hint: '+pr.dataset.hint:(blank?'Some parts are still empty. ':'Not quite. ')+'Hint: '+pr.dataset.hint;
+  pr.classList.remove('shake');void pr.offsetWidth;pr.classList.add('shake');
+  if(p.t>=2)pr.querySelector('.show').hidden=false;
+}
+function showAns(pr){
+  pr.querySelectorAll('.in').forEach(i=>{i.value=i.dataset.show||i.dataset.a.split('|')[0];pvUpd(i);i.classList.add('good');i.classList.remove('wrong');st.v[pr.dataset.id+'#'+i.dataset.k]=i.value});
+  pr.querySelectorAll('.chs').forEach(g=>{g.querySelectorAll('.ch').forEach(c=>{c.classList.toggle('sel',c.dataset.v===g.dataset.ok);c.classList.toggle('good',c.dataset.v===g.dataset.ok);c.classList.remove('wrong')})});
+  const fb=pr.querySelector('.fb');fb.className='fb';fb.textContent='Here is the answer. Read the hint and see why: '+pr.dataset.hint;
+  solved(pr,'shown')}
+
+/* ---------- score ---------- */
+const allIds=[];
+function score(){const done=allIds.filter(id=>st.p[id]&&st.p[id].done).length;
+  document.getElementById('score').textContent=`Solved ${done} / ${allIds.length}`;renderNav()}
+
+/* ---------- narration ---------- */
+// Recorded narration lives in audio/<slide>-<n>.mp3; the browser voice is only a fallback.
+let idx=0,bi=0,playing=false,run=0,voice=null,audio=null,useTTS=false;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Natural/,/Google US English/,/Samantha/,/Aria/,/Jenny/,/en-US/];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)||p.test(v.lang));if(v){voice=v;return}}voice=vs[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+const cap=document.getElementById('cap'),playB=document.getElementById('playB'),barI=document.getElementById('barI');
+function reveal(n){document.querySelectorAll('#main .b').forEach(e=>{if(+e.dataset.b<=n)e.classList.remove('pend')});
+  const s=S[idx];st.seen[s.id]=Math.max(st.seen[s.id]||0,n);save()}
+/* follow-along: light up the step being read, and the word being said */
+let hlEls=[],raf=0,words=[],wordAt=[];
+function clearHL(){hlEls.forEach(e=>e.classList.remove('hl'));hlEls=[];cancelAnimationFrame(raf)}
+function targetFor(s,i){const b=s.beats[i];
+  if(b.b)return [...document.querySelectorAll(`#main .b[data-b="${b.b}"]`)];
+  let last=0;for(let j=0;j<i;j++)if(s.beats[j].b)last=s.beats[j].b;
+  if(/notes packet/i.test(b.s)){const k=document.querySelector('#main .packet');if(k)return [k]}
+  if(/your turn|try problem|try it|now you|finish with problems|then try \d/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
+    const turns=[...document.querySelectorAll('#main .box.turn')];
+    const t=turns.find(t=>!ref||ref.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)||turns[turns.length-1];if(t)return [t]}
+  if(last)return [...document.querySelectorAll(`#main .b[data-b="${last}"]`)];
+  if(i===0){const h=document.querySelector('#main .sh');return h?[h]:[]}
+  return []}
+function setCap(text){cap.innerHTML='';const line=document.createElement('span');cap.append(line);words=[];wordAt=[];let pos=0,tot=0;const w=[];
+  text.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){line.append(tok);pos+=tok.length;return}
+    const sp=document.createElement('span');sp.className='w';sp.textContent=tok;line.append(sp);
+    // time weight: letters, plus a pause after punctuation
+    const wt=tok.replace(/[^\w]/g,'').length+2+(/[.!?]$/.test(tok)?5:/[,;:]$/.test(tok)?2:0);
+    words.push({el:sp,start:pos});w.push(wt);tot+=wt;pos+=tok.length});
+  let acc=0;w.forEach(x=>{wordAt.push(acc/tot);acc+=x})}
+function markWord(k){words.forEach((w,i)=>{w.el.classList.toggle('said',i<k);w.el.classList.toggle('now',i===k)})}
+function markChar(c){let k=0;for(let i=0;i<words.length;i++)if(words[i].start<=c)k=i;markWord(k)}
+function followAudio(a){cancelAnimationFrame(raf);const tick=()=>{if(a!==audio)return;
+  if(a.duration&&isFinite(a.duration)){const lead=.08,f=Math.min(1,Math.max(0,(a.currentTime/a.duration-lead)/(1-2*lead)));
+    let k=0;for(let i=0;i<wordAt.length;i++)if(wordAt[i]<=f)k=i;markWord(k)}
+  if(!a.paused&&!a.ended)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function setBar(){const s=S[idx];barI.style.width=(Math.min(bi,s.beats.length)/s.beats.length*100)+'%'}
+function maxB(){return Math.max(0,...[...document.querySelectorAll('#main .b')].map(e=>+e.dataset.b))}
+function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
+  let need=0;for(let i=0;i<=bi;i++)if(s.beats[i].b)need=Math.max(need,s.beats[i].b);reveal(need);
+  setCap(b.s);setBar();
+  clearHL();hlEls=targetFor(s,bi);hlEls.forEach(e=>e.classList.add('hl'));
+  // only follow along if the step is off screen and the student isn't typing
+  const el=hlEls[0];
+  if(el&&!document.activeElement?.closest('input,textarea,select')){const r=el.getBoundingClientRect(),bottom=innerHeight-160;
+    if(r.top<0||r.bottom>bottom)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+const rate=()=>+document.getElementById('spd').value;
+/* practice: after a Your Turn line, stop and give students time to work */
+const PRACTICE_SAY="The video is paused so you can practice. Work each problem in your notes packet first. Then type your answers into the computer and press Check to see if you're right. When you're finished, press Keep going.";
+let practiceOn=false,sectionOn=false;
+function isPractice(s,i){return /your turn|try problem|try it|now you|finish with problems|then try \d/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
+function clearPractice(){practiceOn=sectionOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
+function practicePause(my){practiceOn=true;
+  const box=hlEls.map(e=>e.closest('.box.turn')||e).find(e=>e.matches('.box.turn'))||document.querySelector('#main .box.turn');
+  document.querySelectorAll('#main .ppause').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='ppause';d.setAttribute('role','status');
+  d.innerHTML=`<span class="pi" aria-hidden="true">⏸</span><div><b>Practice time. The video is paused.</b><ol><li>Work each problem in your <b>notes packet</b>.</li><li>Type your answers here and press <b>Check</b> to see if you're right.</li></ol></div><button type="button" class="btn pri">Keep going ▶</button>`;
+  d.querySelector('button').onclick=keepGoing;
+  const tag=box&&box.querySelector(':scope>.tag');if(tag)tag.after(d);else if(box)box.prepend(d);
+  if(box&&!document.activeElement?.closest('input,textarea,select'))box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setCap(PRACTICE_SAY);
+  playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
+function keepGoing(){const was=sectionOn;clearPractice();if(bi<S[idx].beats.length)return play();
+  if(SECTION[S[idx].id]&&!was){stop();return sectionPause()}
+  if(idx<S.length-1){go(idx+1);play()}}
+/* lesson finished: stop and send students to their practice packet */
+function sectionPause(){practiceOn=sectionOn=true;playing=true;setPlay();clearHL();reveal(maxB());bi=S[idx].beats.length;setBar();
+  const my=++run,say=sectSay(S[idx]),d=document.querySelector('#main .sectend');
+  if(d){hlEls=[d];d.classList.add('hl');if(!document.activeElement?.closest('input,textarea,select'))d.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  setCap(say);
+  playClip(my,`audio/${S[idx].id}-section.mp3`,say,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Stopped. Go to your practice packet and practice what you learned. Then press Keep going.'})}
+// pause between sentences: longer after a new step appears, so students can look and write it down
+const PAUSE=1100,STEP_PAUSE=2200;
+function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}const shown=S[idx].beats[bi]?.b;bi++;
+  setTimeout(()=>{if(my===run&&playing)speak()},(shown?STEP_PAUSE:PAUSE)/rate())}
+function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
+  const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
+  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
+function speak(){const s=S[idx];if(bi>=s.beats.length){if(playing&&SECTION[s.id])return sectionPause();stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent=/^quiz/.test(s.id)?'✋ Stop here and ask your teacher for the quiz.':SECTION[s.id]?'Done. Now go to your practice packet and practice what you learned.':s.id==='finish'?'Done. Copy your summary and send it to your teacher.':'Done. Press Next.';return}
+  showBeat();
+  const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
+function playClip(my,url,text,done){
+  if(useTTS)return speakTTS(my,text,done);
+  const a=audio=new Audio(url);a.playbackRate=rate();
+  a.onplaying=()=>followAudio(a);
+  a.onended=()=>{markWord(words.length);done()};
+  a.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text,done)};
+  a.play().catch(()=>{if(my===run&&playing&&a.error){useTTS=true;speakTTS(my,text,done)}})}
+function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
+function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
+function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
+playB.onclick=()=>playing?stop():practiceOn?keepGoing():play();
+document.getElementById('nextB').onclick=()=>{if(sectionOn)return keepGoing();const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){if(bi<S[idx].beats.length)play();else{playing=true;speak()}}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('prevB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
+document.getElementById('allB').onclick=()=>{stop();clearHL();clearPractice();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('spd').onchange=()=>{if(audio)audio.playbackRate=rate();else if(playing&&!practiceOn){stop();play()}};
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+S.forEach(s=>{const tmp=document.createElement('div');tmp.innerHTML=s.html;tmp.querySelectorAll('.prob').forEach(p=>allIds.push(p.dataset.id));s.ids=[...tmp.querySelectorAll('.prob')].map(p=>p.dataset.id)});
+function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.every(id=>st.p[id]&&st.p[id].done);
+  return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
+  const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+function go(i,push=true){stop();clearHL();practiceOn=false;sectionOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+  main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
+   ${SECTION[s.id]?`<div class="sectend"><span class="pi" aria-hidden="true">📘</span><div><b>End of lesson ${SECTION[s.id]}: go to your practice packet.</b><p>Practice what you have learned, then come back and keep going.</p></div><button type="button" class="btn pri" id="kg">Keep going ▶</button></div>`:''}
+   <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
+  const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
+  // restore answers
+  main.querySelectorAll('.prob').forEach(pr=>{const id=pr.dataset.id;pr.querySelectorAll('.in').forEach((inEl,k)=>{inEl.dataset.k=k;const v=st.v[id+'#'+k];if(v!=null)inEl.value=v;pvUpd(inEl)});
+    pr.querySelectorAll('.chs').forEach((g,k)=>{const v=st.v[id+'@'+k];if(v!=null)g.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c.dataset.v===v))});
+    const p=st.p[id];if(p&&p.done){pr.classList.add('ok');pr.querySelectorAll('.in').forEach(i=>i.classList.add('good'));pr.querySelectorAll('.ch.sel').forEach(c=>c.classList.add('good'));pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));const fb=pr.querySelector('.fb');fb.className='fb good';fb.textContent=p.done==='shown'?'Answer shown':'✓ Correct!'}
+    else if(p&&p.t>=2)pr.querySelector('.show').hidden=false});
+  document.getElementById('pv').onclick=()=>go(idx-1);const kg=document.getElementById('kg');if(kg)kg.onclick=()=>{go(idx+1);play()};document.getElementById('nx').onclick=()=>go(idx+1);
+  cap.textContent=s.beats.length?'Press ▶ to hear this page read to you.':'';setBar();
+  if(s.id==='finish')finish();
+  if(typeof wbDraw==='function'&&document.getElementById('wbP').classList.contains('open'))wbDraw();
+  if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+  window.scrollTo(0,0);renderNav()}
+
+main.addEventListener('click',e=>{
+  const mb=e.target.closest('.moreB');if(mb){const l=mb.nextElementSibling,open=l.hidden;l.hidden=!open;mb.setAttribute('aria-expanded',open);
+    mb.textContent=open?'➖ Hide extra examples':`➕ Need more examples? Show ${l.querySelectorAll('.mex').length} more`;if(open&&playing)stop();return}
+  const nx=e.target.closest('.nxs,.alls');if(nx){const ex=nx.closest('.mex'),hid=[...ex.querySelectorAll('.mstep[hidden]')];
+    (nx.classList.contains('alls')?hid:hid.slice(0,1)).forEach(h=>h.hidden=false);
+    if(ex.querySelectorAll('.mstep[hidden]').length===0)ex.querySelector('.ctl').hidden=true;return}
+  const pr=e.target.closest('.prob');if(!pr)return;
+  if(e.target.closest('.chk'))return check(pr);
+  if(e.target.closest('.show'))return showAns(pr);
+  const c=e.target.closest('.ch');if(c){const g=c.closest('.chs');g.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel','good','wrong'));c.classList.add('sel');
+    const k=[...pr.querySelectorAll('.chs')].indexOf(g);st.v[pr.dataset.id+'@'+k]=c.dataset.v;save();
+    if(!pr.querySelector('.in')&&[...pr.querySelectorAll('.chs')].every(g=>g.querySelector('.sel')))check(pr)}});
+main.addEventListener('input',e=>{const i=e.target.closest('.in');if(!i)return;const pr=i.closest('.prob');i.classList.remove('good','wrong');pvUpd(i);st.v[pr.dataset.id+'#'+i.dataset.k]=i.value;save()});
+main.addEventListener('click',e=>{const k=e.target.closest('.kb');if(!k)return;const i=k.parentElement.querySelector('.in'),a=i.selectionStart??i.value.length,b=i.selectionEnd??a;
+  i.value=i.value.slice(0,a)+k.dataset.k+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1);i.dispatchEvent(new Event('input',{bubbles:true}))});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.in')){const pr=e.target.closest('.prob');check(pr)}});
+
+/* ---------- finish page ---------- */
+function summaryText(){const lines=[`Unit 9 Radicals and Solving Quadratics: narrated notes`,`Name: ${st.name||'(no name)'}`];let tot=0,tf=0,ts=0;
+  S.forEach(s=>{if(!s.ids.length)return;const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length,sh=s.ids.filter(id=>st.p[id]&&st.p[id].done==='shown').length;
+    tot+=d;tf+=f;ts+=sh;lines.push(`${s.code} ${s.title}: ${d}/${s.ids.length} solved (${f} first try${sh?`, ${sh} answer shown`:''})`)});
+  lines.splice(2,0,`Total: ${tot}/${allIds.length} solved, ${tf} on the first try, ${ts} answers shown`);return lines.join('\n')}
+function finish(){const nm=document.getElementById('nm');nm.value=st.name||'';
+  const draw=()=>{const t=document.getElementById('sumT');
+    t.innerHTML='<tr><th>Lesson</th><th>Solved</th><th>First try</th></tr>'+S.filter(s=>s.ids.length).map(s=>{const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length;
+      return `<tr><td>${s.code} ${s.title}</td><td>${d} / ${s.ids.length}</td><td>${f}</td></tr>`}).join('');
+    document.getElementById('copyT').value=summaryText()};
+  draw();nm.oninput=()=>{st.name=nm.value;save();draw()};
+  document.getElementById('copyB').onclick=()=>{const txt=summaryText(),m=document.getElementById('copyM');
+    const fall=()=>{const ta=document.getElementById('copyT');ta.focus();ta.select();m.className='fb';m.textContent='Select the text below and copy it.'};
+    try{navigator.clipboard.writeText(txt).then(()=>{m.className='fb good';m.textContent='✓ Copied! Paste it into an email or Google Classroom.'},fall)}catch(e){fall()}};
+  let arm=false;document.getElementById('resetB').onclick=e=>{if(!arm){arm=true;e.target.textContent='Tap again to erase all answers';return}
+    st={p:{},v:{},seen:{},name:''};save();score();go(0)}}
+
+
+/* ---------- tools: whiteboard + calculator ---------- */
+const dock=document.getElementById('dock'),wbB=document.getElementById('wbB'),calcB=document.getElementById('calcB');
+const panels={wb:[document.getElementById('wbP'),wbB],calc:[document.getElementById('calcP'),calcB]};
+function setPbh(){document.documentElement.style.setProperty('--pbh',document.querySelector('.player').offsetHeight+'px')}
+new ResizeObserver(setPbh).observe(document.querySelector('.player'));
+function toggle(k,on){const [p,b]=panels[k];on=on??!p.classList.contains('open');p.classList.toggle('open',on);b.setAttribute('aria-pressed',on);
+  document.body.classList.toggle('docked',Object.values(panels).some(([q])=>q.classList.contains('open')));
+  if(k==='wb'&&on)requestAnimationFrame(wbSize);if(k==='calc'&&on)document.getElementById('cdisp').focus({preventScroll:true})}
+wbB.onclick=()=>toggle('wb');calcB.onclick=()=>toggle('calc');
+dock.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)toggle(c.dataset.close,false)});
+
+// whiteboard: strokes kept per lesson page while the page is open
+const wb=document.getElementById('wb'),wctx=wb.getContext('2d'),wbWrap=document.getElementById('wbWrap');
+const boards={};let col='#1d1d1f',erasing=false,cur=null;
+const strokes=()=>boards[S[idx].id]||(boards[S[idx].id]=[]);
+function wbSize(){const r=wbWrap.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;wb.width=r.width*d;wb.height=r.height*d;wctx.setTransform(d,0,0,d,0,0);wbDraw()}
+new ResizeObserver(wbSize).observe(wbWrap);
+function line(s){if(!s.p.length)return;wctx.globalCompositeOperation=s.e?'destination-out':'source-over';wctx.strokeStyle=s.c;wctx.lineWidth=s.e?22:3;wctx.lineCap=wctx.lineJoin='round';
+  wctx.beginPath();wctx.moveTo(s.p[0][0],s.p[0][1]);for(const [x,y] of s.p)wctx.lineTo(x,y);if(s.p.length===1)wctx.lineTo(s.p[0][0]+.1,s.p[0][1]);wctx.stroke()}
+function wbDraw(){wctx.clearRect(0,0,wb.width,wb.height);strokes().forEach(line);wctx.globalCompositeOperation='source-over'}
+const pt=e=>{const r=wb.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+wb.addEventListener('pointerdown',e=>{wb.setPointerCapture(e.pointerId);cur={c:col,e:erasing,p:[pt(e)]};strokes().push(cur);line(cur)});
+wb.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pt(e));const n=cur.p.length;line({...cur,p:cur.p.slice(n-2)})});
+const endStroke=()=>{cur=null;wctx.globalCompositeOperation='source-over'};
+wb.addEventListener('pointerup',endStroke);wb.addEventListener('pointercancel',endStroke);
+document.getElementById('wbP').addEventListener('click',e=>{const sw=e.target.closest('[data-col]'),er=e.target.closest('[data-tool]');
+  if(sw||er){document.querySelectorAll('#wbP [data-col],#wbP [data-tool]').forEach(b=>b.classList.remove('on'));(sw||er).classList.add('on');erasing=!!er;if(sw)col=sw.dataset.col}});
+document.getElementById('wbUndo').onclick=()=>{strokes().pop();wbDraw()};
+let clearArm=0;document.getElementById('wbClear').onclick=e=>{if(Date.now()-clearArm>2500){clearArm=Date.now();e.target.textContent='Sure?';setTimeout(()=>e.target.textContent='Clear',2500);return}
+  boards[S[idx].id]=[];wbDraw();e.target.textContent='Clear';clearArm=0};
+document.getElementById('wbGrid').onclick=e=>{const on=wbWrap.classList.toggle('grid');e.target.setAttribute('aria-pressed',on);e.target.classList.toggle('on',on)};
+
+// calculator: own parser (no eval); supports + − × ÷ ^ √ ( ) and 500(1.04)^10 style
+const KEYS=[['C','clr','fn'],['(','(',''],[')',')',''],['⌫','bk','fn'],['x²','^2','fn'],['xʸ','^','op'],['√','√(','op'],['÷','÷','op'],
+ ['7','7'],['8','8'],['9','9'],['×','×','op'],['4','4'],['5','5'],['6','6'],['−','−','op'],['1','1'],['2','2'],['3','3'],['+','+','op'],['0','0'],['.','.'],['(−)','-','fn'],['=','=','eq']];
+const ck=document.getElementById('ckeys'),cexp=document.getElementById('cexp'),cres=document.getElementById('cres');
+ck.innerHTML=KEYS.map(([t,v,c])=>`<button type="button" class="${c||''}" data-v="${v}" aria-label="${{'⌫':'Backspace','√':'Square root','xʸ':'Power','x²':'Squared','(−)':'Negative'}[t]||t}">${t}</button>`).join('');
+let ex='',done=false,last=null;
+function calcEval(str){const t=str.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+|[-+*/^()√]/g)||[];let i=0;
+  const peek=()=>t[i],take=()=>t[i++];
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=take(),w=term();v=o==='+'?v+w:v-w}return v}
+  function term(){let v=unary();for(;;){const p=peek();if(p==='*'||p==='/'){take();const w=unary();v=p==='*'?v*w:v/w}
+    else if(p==='('||p==='√'||(p&&/\d|\./.test(p[0])))v*=unary();else return v}}
+  function unary(){if(peek()==='-'){take();return -unary()}if(peek()==='+'){take();return unary()}return power()}
+  function power(){const b=prim();if(peek()==='^'){take();return b**unary()}return b}
+  function prim(){const p=take();if(p===undefined)throw 0;if(p==='('){const v=expr();if(peek()===')')take();return v}
+    if(p==='√'){const v=prim();return Math.sqrt(v)}if(/\d|\./.test(p[0]))return parseFloat(p);throw 0}
+  const v=expr();if(i<t.length)throw 0;return v}
+const fmt=v=>{if(!isFinite(v))return 'Error';const s=Math.abs(v)>=1e12||(Math.abs(v)<1e-7&&v)?v.toExponential(6):String(+v.toPrecision(12));return s.replace('-','−')};
+function cshow(){cexp.textContent=ex;if(!done){try{cres.textContent=ex?fmt(calcEval(ex)):'0'}catch(e){}}}
+function cpress(v){
+  if(v==='clr'){ex='';done=false;cres.textContent='0';return cshow()}
+  if(v==='bk'){if(done){done=false}ex=ex.slice(0,-1);return cshow()}
+  if(v==='='){if(!ex)return;try{last=calcEval(ex);cres.textContent=fmt(last);cexp.textContent=ex+' =';done=true}catch(e){cres.textContent='Check your typing';done=true}return}
+  if(done){done=false;ex=/^[+×÷^−]|^\^2$/.test(v)&&last!=null&&isFinite(last)?fmt(last).replace('−','-'):''}
+  ex+=v;cshow()}
+ck.onclick=e=>{const b=e.target.closest('button');if(b)cpress(b.dataset.v)};
+document.getElementById('calcP').addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  const m={'*':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'bk','Escape':'clr','Delete':'clr'};const k=m[e.key]??e.key;
+  if(/^[\d.()+^]$/.test(k)||['×','÷','−','=','bk','clr'].includes(k)){e.preventDefault();cpress(k)}});
+window.NARRATION=S.map(s=>({id:s.id,beats:s.beats.map(b=>b.s),...(SECTION[s.id]&&{section:sectSay(s)})}));
+const start=S.findIndex(s=>'#'+s.id===location.hash);
+score();go(start<0?0:start,false);
+addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==idx)go(i,false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+}
+</script>
+</body>
+</html>
