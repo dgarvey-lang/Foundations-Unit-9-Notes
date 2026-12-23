@@ -429,7 +429,8 @@ const css = `
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Lexend', sans-serif; color: #1d1d1f; font-size: 15.5px; line-height: 1.35; }
 .page { width: 8.5in; height: 11in; padding: 0.45in 0.55in 0.5in; position: relative; page-break-after: always; overflow: hidden; }
-.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; }
+.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; align-items: flex-end; }
+.foot span:last-child { font-size: 20px; line-height: 1; font-weight: 800; color: #1f3a5f; }
 sup { font-size: 0.68em; line-height: 0; }
 s { text-decoration-thickness: 1.5px; text-decoration-color: #c62828; }
 
@@ -562,7 +563,7 @@ h3 { color: #1f3a5f; font-size: 18.4px; margin: 0 0 8px; }
 table.toc { border-collapse: collapse; width: 100%; font-size: 14.9px; }
 table.toc td { padding: 4px 6px; border-bottom: 1px solid #e3e3e3; }
 table.toc td:first-child { font-weight: 700; color: #1f3a5f; width: 38px; }
-table.toc td:last-child { color: #888; text-align: right; white-space: nowrap; }
+table.toc td:last-child { color: #1f3a5f; font-weight: 700; font-size: 16.5px; text-align: right; white-space: nowrap; }
 table.toc tr.dim td { color: #999; }
 table.toc tr.star td { font-weight: 700; }
 ul.check { list-style: none; padding: 0; margin: 0; font-size: 15.5px; }
